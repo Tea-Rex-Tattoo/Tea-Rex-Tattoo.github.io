@@ -17,7 +17,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -247,8 +247,7 @@ page("impressum.html","Impressum",'''<h1>Impressum</h1>
 <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Franziska Hartleb, Anschrift wie oben.</p>
 <p>Besuche nur mit vereinbartem Termin.</p>''')
 
-page("datenschutz.html","Datenschutz",'''<h1>Datenschutzerklärung</h1>
-<p class="note">Entwurf ohne Gewähr, keine Rechtsberatung. Vor dem Livegang bitte einmal prüfen lassen oder mit einem Generator (z. B. eRecht24, Datenschutz-Generator.de) abgleichen.</p>
+page("datenschutz.html","Datenschutz",'''<h1>Datenschutz&shy;erklärung</h1>
 <h2>Verantwortliche</h2>
 <p>Franziska Hartleb, Tea-Rex Tattoo<br>Feldstr. 17, 99831 Amt Creuzburg<br>E-Mail: kleinfranziska90@gmail.com, Telefon: 0174 6836993</p>
 <h2>Kurz gesagt</h2>
