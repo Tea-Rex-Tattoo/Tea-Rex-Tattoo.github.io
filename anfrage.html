@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anfrage · Tea-Rex Tattoo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#ff7eb6">
+<meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio, nur nach Termin.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tea-Rex Tattoo">
+<meta property="og:title" content="Tea-Rex Tattoo">
+<meta property="og:description" content="Individuelle Körperkunst mit Augenzwinkern. Flash-Motive ansehen und Termin anfragen.">
+<meta property="og:image" content="https://tea-rex-tattoo.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><img src="logo-dino.webp" alt="" width="160" height="151">Tea-Rex Tattoo</a>
+  <nav class="desk"><a href="index.html">Start</a><a href="flash.html">Flash</a><a href="anfrage.html" aria-current="page">Anfrage</a><a href="preise.html">Preise & Ablauf</a><a href="nachsorge.html">Nachsorge</a><a href="kontakt.html">Kontakt</a></nav>
+  <details class="menu"><summary>Menü</summary><nav><a href="index.html">Start</a><a href="flash.html">Flash</a><a href="anfrage.html" aria-current="page">Anfrage</a><a href="preise.html">Preise & Ablauf</a><a href="nachsorge.html">Nachsorge</a><a href="kontakt.html">Kontakt</a></nav></details>
+</header>
+<main>
+<h1>Anfrage</h1>
+<p>Erzähl mir kurz, was du dir vorstellst. Ich melde mich in der Regel innerhalb von 2 Tagen.</p>
+<p class="note">Bitte schick hier <strong>keine Gesundheitsangaben</strong> (Allergien, Medikamente, Erkrankungen). Das besprechen wir persönlich vor dem Termin.</p>
+<p class="note"><strong>Termine bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr und am Wochenende.</p>
+<section class="cal" aria-labelledby="cal-h">
+  <h2 id="cal-h">Wann ist schon belegt?</h2>
+  <div class="cal-head">
+    <button type="button" class="cal-nav" id="cal-prev" aria-label="Vorheriger Monat">‹</button>
+    <strong id="cal-title" aria-live="polite"></strong>
+    <button type="button" class="cal-nav" id="cal-next" aria-label="Nächster Monat">›</button>
+  </div>
+  <div class="cal-grid" id="cal-grid"></div>
+  <p class="cal-legend"><span class="dot busy"></span> belegt <span class="dot free"></span> noch frei. Frei heißt nicht fest zugesagt, ich melde mich mit einem Termin.</p>
+</section>
+<script>
+{
+  const grid=document.getElementById('cal-grid'),title=document.getElementById('cal-title');
+  const names=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  const today=new Date();today.setHours(0,0,0,0);
+  let view=new Date(today.getFullYear(),today.getMonth(),1),busy=new Set();
+  const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  function draw(){
+    title.textContent=names[view.getMonth()]+' '+view.getFullYear();
+    let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(t=>'<span class="wd">'+t+'</span>').join('');
+    const off=(view.getDay()+6)%7;for(let i=0;i<off;i++)h+='<span></span>';
+    const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    for(let d=1;d<=days;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);
+      const c=dt<today?'past':busy.has(key(dt))?'busy':'free';
+      h+='<span class="day '+c+'" title="'+(c==='busy'?'belegt':c==='free'?'frei':'')+'">'+d+'</span>';}
+    grid.innerHTML=h;
+    document.getElementById('cal-prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  }
+  document.getElementById('cal-prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()};
+  document.getElementById('cal-next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()};
+  draw();
+  fetch('belegt.json',{cache:'no-store'}).then(r=>r.json()).then(a=>{busy=new Set(a.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)));draw()}).catch(()=>{});
+}
+</script>
+<h2>Deine Anfrage</h2>
+<div class="tally-wrap">
+  <iframe data-tally-src="https://tally.so/embed/X5DG2L?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1400" frameborder="0" marginheight="0" marginwidth="0" title="Anfrage Tea-Rex Tattoo"></iframe>
+</div>
+<p class="hint">Formular lädt nicht? <a href="https://tally.so/r/X5DG2L">Hier direkt öffnen</a>.</p>
+<script>
+{
+  const s=document.createElement('script');s.src='https://tally.so/widgets/embed.js';
+  s.onload=()=>{if(window.Tally)Tally.loadEmbeds()};
+  s.onerror=()=>document.querySelectorAll('iframe[data-tally-src]').forEach(f=>f.src=f.dataset.tallySrc);
+  document.body.appendChild(s);
+}
+</script>
+</main>
+<footer>
+  <p>Tea-Rex Tattoo · Tattoos nach Termin</p>
+  <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+</body>
+</html>

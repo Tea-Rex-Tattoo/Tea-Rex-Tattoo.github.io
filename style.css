@@ -1,0 +1,121 @@
+/*
+VOICE: verspielt, warm, ein bisschen frech, wie ein Skizzenbuch voller Doodles
+IDEA: Comic-Panel trifft Fineline-Skizze: dicke Konturen, harte Versatzschatten, feine Linien drin
+PICTURE: Tea-Rex (Bild von Franzi) und Sprechblase im Kopfbereich
+COLOUR: Rosa dominiert, Pflaume als Tinte, Zitronengelb als Funke
+TYPE: Cherry Bomb One für Titel, Sniglet für Text (beide lokal, keine Google-Verbindung)
+*/
+@font-face{font-family:"Cherry Bomb One";src:url(fonts/cherry-bomb-one.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sniglet";src:url(fonts/sniglet-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sniglet";src:url(fonts/sniglet-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--bg:#ffe4ef;--paper:#fff7fa;--pink:#ff7eb6;--pink2:#ffc2db;--ink:#3b1534;--muted:#7a4a6c;--spark:#ffe066;--r:18px;--max:44rem}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;font:17px/1.6 "Sniglet",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);
+ background-image:radial-gradient(var(--pink2) 1.5px,transparent 1.6px);background-size:22px 22px;overflow-x:clip}
+a{color:var(--ink);text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,.logo{font-family:"Cherry Bomb One","Sniglet",system-ui,sans-serif;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3rem);font-weight:700;margin:.4rem 0 1rem}
+h2{font-size:1.4rem;font-weight:600;margin:2.2rem 0 .6rem}
+main{max-width:var(--max);margin:1.5rem auto;padding:1.5rem 1.25rem 2rem;background:var(--paper);border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink)}
+@media(max-width:46rem){main{margin:1rem .75rem;box-shadow:4px 4px 0 var(--ink)}}
+
+/* Kopf */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1.25rem;background:var(--pink);border-bottom:2.5px solid var(--ink);position:sticky;top:0;z-index:2}
+.logo{font-size:1.35rem;font-weight:700;text-decoration:none;color:var(--ink)}
+.logo::before{content:"✦ ";color:var(--spark);-webkit-text-stroke:1px var(--ink)}
+.desk{display:none}
+.desk a,.menu nav a{text-decoration:none;color:var(--ink);font-family:"Cherry Bomb One","Sniglet",system-ui,sans-serif;font-weight:500}
+.desk a{padding:.35rem .75rem;border-radius:99px;border:2px solid transparent}
+.desk a:hover{border-color:var(--ink)}
+.desk a[aria-current],.menu nav a[aria-current]{background:var(--paper);border:2px solid var(--ink)}
+.menu summary{cursor:pointer;list-style:none;padding:.5rem 1rem;min-height:44px;display:flex;align-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:99px;font-family:"Cherry Bomb One","Sniglet",system-ui,sans-serif;font-weight:600;box-shadow:2px 2px 0 var(--ink)}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:.75rem;top:4rem;background:var(--paper);border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:5px 5px 0 var(--ink);padding:.5rem;display:flex;flex-direction:column;min-width:13rem}
+.menu nav a{padding:.7rem .9rem;border-radius:12px;border:2px solid transparent}
+@media(min-width:52rem){.desk{display:flex;gap:.2rem;flex-wrap:wrap}.menu{display:none}}
+
+/* Start */
+.hero{display:grid;gap:1rem;align-items:center;padding:.5rem 0 1rem}
+.hero .doodle{order:-1}
+@media(min-width:40rem){.hero{grid-template-columns:1fr 1.2fr}}
+.hero h1{font-size:clamp(2.4rem,9vw,3.4rem)}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 1.4rem}
+.doodle{width:100%;max-width:18rem;justify-self:center;height:auto}
+.doodle{width:auto;max-width:100%;max-height:24rem;filter:drop-shadow(5px 5px 0 rgba(59,21,52,.18))}
+.wob{transform-origin:50% 30%;animation:wob 5s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.wob{animation:none}}
+.bubble{position:relative;display:inline-block;background:var(--spark);border:2.5px solid var(--ink);border-radius:20px;padding:.35rem .9rem;font-family:"Cherry Bomb One","Sniglet",system-ui,sans-serif;font-weight:600;transform:rotate(-3deg);margin-bottom:.4rem}
+.bubble::after{content:"";position:absolute;left:1.4rem;bottom:-12px;width:16px;height:16px;background:var(--spark);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg) skew(10deg,10deg)}
+
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--pink);color:var(--ink);padding:.75rem 1.5rem;border:2.5px solid var(--ink);border-radius:99px;text-decoration:none;font:600 1.05rem "Cherry Bomb One","Sniglet",system-ui,sans-serif;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+
+/* Listen */
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:.8rem}
+.steps li{counter-increment:s;position:relative;padding:.8rem 1rem .8rem 3.6rem;background:#fff;border:2px solid var(--ink);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:.8rem;top:.65rem;width:2rem;height:2rem;display:grid;place-items:center;background:var(--pink2);border:2px solid var(--ink);border-radius:50%;font:700 1rem "Cherry Bomb One","Sniglet",system-ui,sans-serif}
+.list{padding-left:0;list-style:none}
+.list li{padding:.35rem 0 .35rem 1.7rem;position:relative}
+.list li::before{content:"♥";position:absolute;left:.1rem;color:var(--pink)}
+.note{background:var(--spark);border:2px dashed var(--ink);border-radius:14px;padding:.7rem 1rem;font-size:.95rem}
+
+/* Flash */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1.1rem}
+.card{margin:0;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:.6rem;box-shadow:4px 4px 0 var(--ink)}
+.card:nth-child(odd){transform:rotate(-1.2deg)}.card:nth-child(even){transform:rotate(1deg)}
+.card img,.ph{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;background:var(--pink2);display:grid;place-items:center;color:var(--muted);font-family:"Cherry Bomb One","Sniglet",system-ui,sans-serif}
+.card figcaption{font-size:.85rem;margin-top:.45rem}
+
+/* Formular */
+.form{display:grid;gap:1.1rem;margin-top:1.5rem}
+.form label{display:grid;gap:.35rem;font-weight:600}
+.form input,.form textarea{font:inherit;font-size:16px;padding:.75rem .9rem;border:2px solid var(--ink);border-radius:12px;background:#fff;width:100%}
+.form input:focus,.form textarea:focus{background:#fff0f6}
+.form .check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;line-height:1.45}
+.form .check span{flex:1}
+.form .check input{width:22px;height:22px;margin-top:.2rem;accent-color:var(--pink);flex:none}
+.hp{position:absolute;left:-9999px}
+
+footer{max-width:var(--max);margin:0 auto 2rem;padding:1rem 1.25rem;color:var(--muted);font-size:.9rem;text-align:center}
+@media(max-width:39.99rem){.hero .doodle{order:-1;max-height:15rem;margin-bottom:-.5rem}.hero{text-align:center}.hero .lead{margin-inline:auto}}
+
+/* Kalender */
+.cal{background:#fff;border:2.5px solid var(--ink);border-radius:var(--r);padding:1rem;box-shadow:4px 4px 0 var(--ink);margin:1.5rem 0 1rem}
+.cal h2{margin-top:0}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;font-family:"Cherry Bomb One","Sniglet",system-ui,sans-serif;font-size:1.15rem}
+.cal-nav{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--pink2);font:700 1.4rem/1 "Cherry Bomb One","Sniglet",system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-grid .wd{font-size:.8rem;font-weight:700;color:var(--muted);padding-bottom:.2rem}
+.day{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-size:.95rem;border:2px solid transparent}
+.day.free{background:var(--paper);border-color:var(--pink2)}
+.day.busy{background:#e8344e;color:#fff;font-weight:700;border-color:var(--ink);text-decoration:line-through}
+.day.past{color:#c9b3c0}
+.cal-legend{font-size:.85rem;color:var(--muted);margin:.8rem 0 0}
+.dot{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-.1em;border:1.5px solid var(--ink)}
+.dot.busy{background:#e8344e}.dot.free{background:var(--paper);margin-left:.6rem}
+.hint{font-weight:400;font-size:.85rem;color:var(--muted)}
+.form input[type=file]{padding:.6rem;background:var(--paper);border-style:dashed}
+.card img{background:#fff}
+@media(max-width:39.99rem){.bubble::after{left:50%;margin-left:-8px}}
+
+h1,h2,.logo,.btn,.bubble,.desk a,.menu nav a,.menu summary,.cal-head,.steps li::before,.ph{font-weight:400;font-synthesis:none}
+b,strong,.form label{font-weight:800}
+
+/* Schriftzug: Pacifico im Bonbon-Look */
+@font-face{font-family:"Pacifico";src:url(fonts/pacifico.woff2) format("woff2");font-weight:400;font-display:swap}
+.hero h1{font-family:"Pacifico","Cherry Bomb One",cursive;font-weight:400;font-size:clamp(2.6rem,11vw,4rem);line-height:1.25;color:var(--pink);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);position:relative;display:inline-block;padding:0 .2em;margin:.2rem 0 .8rem}
+.hero h1::before,.hero h1::after{content:"✦";position:absolute;color:var(--spark);-webkit-text-stroke:2px var(--ink);text-shadow:none;font-family:system-ui,sans-serif}
+.hero h1::before{font-size:.45em;left:-.35em;bottom:.15em}
+.hero h1::after{font-size:.6em;right:-.45em;top:-.15em}
+.logo{font-family:"Pacifico","Cherry Bomb One",cursive;font-weight:400;font-size:1.45rem;color:var(--paper);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:2px 2px 0 var(--ink)}
+.logo::before{content:none}
+.logo{display:inline-flex;align-items:center;gap:.4rem}
+.logo img{height:2.4rem;width:auto;-webkit-text-stroke:0;filter:drop-shadow(1px 1px 0 var(--ink))}
+@media(max-width:24rem){.logo{font-size:1.2rem}.logo img{height:2rem}}
+.tally-wrap{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:.6rem .9rem;margin:1rem 0}
+.tally-wrap iframe{display:block;width:100%;border:0}

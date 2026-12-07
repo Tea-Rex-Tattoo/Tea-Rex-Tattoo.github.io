@@ -1,0 +1,222 @@
+import os, sys
+OUT = sys.argv[1]
+os.makedirs(OUT, exist_ok=True)
+NAME = "Tea-Rex Tattoo"
+BASE = "https://tea-rex-tattoo.github.io/"  # endgültige Adresse, für die Linkvorschau nötig
+NAV = [("index.html","Start"),("flash.html","Flash"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("nachsorge.html","Nachsorge"),("kontakt.html","Kontakt")]
+def page(fn, title, body):
+    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in NAV)
+    html = f'''<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · {NAME}</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#ff7eb6">
+<meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio, nur nach Termin.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{NAME}">
+<meta property="og:description" content="Individuelle Körperkunst mit Augenzwinkern. Flash-Motive ansehen und Termin anfragen.">
+<meta property="og:image" content="{BASE}og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><img src="logo-dino.webp" alt="" width="160" height="151">{NAME}</a>
+  <nav class="desk">{nav}</nav>
+  <details class="menu"><summary>Menü</summary><nav>{nav}</nav></details>
+</header>
+<main>
+{body}
+</main>
+<footer>
+  <p>{NAME} · Tattoos nach Termin</p>
+  <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+</footer>
+</body>
+</html>
+'''
+    import re as _re
+    enc = lambda m: "".join(f"&#{ord(c)};" for c in m.group(0))
+    html = _re.sub(r"mailto:[\w.+-]+@[\w.-]+|[\w.+-]+@[\w-]+\.[a-z]{2,}", enc, html)
+    open(os.path.join(OUT, fn), "w").write(html)
+
+page("index.html","Start",f'''<section class="hero">
+  <div>
+    <span class="bubble">Hey du! Willkommen bei …</span>
+    <h1>{NAME}</h1>
+    <p class="lead">Individuelle Körperkunst mit Augenzwinkern. Kleines privates Studio, nur nach Termin.</p>
+    <a class="btn" href="anfrage.html">Anfrage stellen</a>
+  </div>
+  <img class="doodle wob" src="tea-rex.webp" width="395" height="700" alt="Kleiner grüner T-Rex in einem Teebeutel mit Schild „Tea Rex“">
+</section>
+<section>
+  <h2>So läuft es</h2>
+  <ol class="steps">
+    <li>Du schickst mir eine Anfrage mit deiner Idee.</li>
+    <li>Ich melde mich und wir klären Motiv, Größe und Preis.</li>
+    <li>Du leistest die Anzahlung und dein Termin steht.</li>
+  </ol>
+</section>
+<section>
+  <h2>Gerade frei</h2>
+  <p>Fertige Motive, die auf eine Haut warten: <a href="flash.html">zu den Flash-Motiven</a>.</p>
+</section>''')
+
+FLASH = [('depresso', 'Depresso', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('pechvogel', 'Pechvogel', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('frosch-im-glas', 'Frosch im Glas', 'ca. 10 × 10 cm<br>Black &amp; Grey 220 € · bunt 400 €'), ('panic-at-the-disco', 'Panic at the Disco', 'ca. 15 × 15 cm<br>nur Black &amp; Grey · 320 €'), ('stichling', 'Stichling', 'ca. 20 × 20 cm<br>Black &amp; Grey 420 € · bunt 720 €<br><small>bunt ggf. in zwei Sitzungen</small>')]
+flash_items = "\n".join(f'''  <figure class="card"><img src="flash/{f}.webp" alt="Flash-Motiv {t}" loading="lazy" width="600" height="600"><figcaption><strong>{t}</strong><br>{c}</figcaption></figure>''' for f,t,c in FLASH)
+page("flash.html","Flash-Motive",f'''<h1>Flash-Motive</h1>
+<p>Fertige Entwürfe. Jedes Motiv wird nur einmal gestochen. Wenn dir eins gefällt, nenn es in deiner <a href="anfrage.html">Anfrage</a>.</p>
+<div class="grid">
+{flash_items}
+</div>''')
+
+page("anfrage.html","Anfrage",'''<h1>Anfrage</h1>
+<p>Erzähl mir kurz, was du dir vorstellst. Ich melde mich in der Regel innerhalb von 2 Tagen.</p>
+<p class="note">Bitte schick hier <strong>keine Gesundheitsangaben</strong> (Allergien, Medikamente, Erkrankungen). Das besprechen wir persönlich vor dem Termin.</p>
+<p class="note"><strong>Termine bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr und am Wochenende.</p>
+<section class="cal" aria-labelledby="cal-h">
+  <h2 id="cal-h">Wann ist schon belegt?</h2>
+  <div class="cal-head">
+    <button type="button" class="cal-nav" id="cal-prev" aria-label="Vorheriger Monat">‹</button>
+    <strong id="cal-title" aria-live="polite"></strong>
+    <button type="button" class="cal-nav" id="cal-next" aria-label="Nächster Monat">›</button>
+  </div>
+  <div class="cal-grid" id="cal-grid"></div>
+  <p class="cal-legend"><span class="dot busy"></span> belegt <span class="dot free"></span> noch frei. Frei heißt nicht fest zugesagt, ich melde mich mit einem Termin.</p>
+</section>
+<script>
+{
+  const grid=document.getElementById('cal-grid'),title=document.getElementById('cal-title');
+  const names=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  const today=new Date();today.setHours(0,0,0,0);
+  let view=new Date(today.getFullYear(),today.getMonth(),1),busy=new Set();
+  const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  function draw(){
+    title.textContent=names[view.getMonth()]+' '+view.getFullYear();
+    let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(t=>'<span class="wd">'+t+'</span>').join('');
+    const off=(view.getDay()+6)%7;for(let i=0;i<off;i++)h+='<span></span>';
+    const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    for(let d=1;d<=days;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);
+      const c=dt<today?'past':busy.has(key(dt))?'busy':'free';
+      h+='<span class="day '+c+'" title="'+(c==='busy'?'belegt':c==='free'?'frei':'')+'">'+d+'</span>';}
+    grid.innerHTML=h;
+    document.getElementById('cal-prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  }
+  document.getElementById('cal-prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()};
+  document.getElementById('cal-next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()};
+  draw();
+  fetch('belegt.json',{cache:'no-store'}).then(r=>r.json()).then(a=>{busy=new Set(a.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)));draw()}).catch(()=>{});
+}
+</script>
+<h2>Deine Anfrage</h2>
+<div class="tally-wrap">
+  <iframe data-tally-src="https://tally.so/embed/X5DG2L?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1400" frameborder="0" marginheight="0" marginwidth="0" title="Anfrage Tea-Rex Tattoo"></iframe>
+</div>
+<p class="hint">Formular lädt nicht? <a href="https://tally.so/r/X5DG2L">Hier direkt öffnen</a>.</p>
+<script>
+{
+  const s=document.createElement('script');s.src='https://tally.so/widgets/embed.js';
+  s.onload=()=>{if(window.Tally)Tally.loadEmbeds()};
+  s.onerror=()=>document.querySelectorAll('iframe[data-tally-src]').forEach(f=>f.src=f.dataset.tallySrc);
+  document.body.appendChild(s);
+}
+</script>''')
+
+page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
+<h2>Preise</h2>
+<ul class="list">
+  <li>Mindestpreis: 80 €</li>
+  <li>Flash-Motive: Festpreis, steht beim Motiv</li>
+  <li>Eigene Motive: 80 € pro Stunde, du bekommst vorher eine Einschätzung</li>
+  <li>Anzahlung: 50 €, wird mit dem Endpreis verrechnet</li>
+</ul>
+<h2>Termine</h2>
+<p class="note"><strong>Bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr und am Wochenende.</p>
+<h2>Ablauf</h2>
+<ol class="steps">
+  <li><strong>Anfrage</strong> über das Formular.</li>
+  <li><strong>Rückmeldung</strong> von mir mit Preis und Terminvorschlag.</li>
+  <li><strong>Bestätigung</strong>: Du leistest die Anzahlung, dann steht dein Termin.</li>
+  <li><strong>Termin</strong>: Wir besprechen Gesundheitliches und den Entwurf vor Ort, dann wird gestochen.</li>
+</ol>
+<h2>Gut zu wissen</h2>
+<ul class="list">
+  <li>Nur ab 18, bitte Ausweis mitbringen.</li>
+  <li>Absagen oder verschieben bis spätestens 24 Stunden vorher. Danach verfällt die Anzahlung.</li>
+  <li>Ausgeschlafen, gegessen, kein Alkohol.</li>
+</ul>''')
+
+page("nachsorge.html","Nachsorge",'''<h1>Nachsorge</h1>
+<p>Dein neues Tattoo bekommt bei mir eine <strong>Second Skin</strong> (Suprasorb F). Das ist eine Art Duschpflaster, unter dem die Haut feucht abheilt. So geht es weiter:</p>
+<ol class="steps">
+  <li><strong>Drauflassen:</strong> Die Second Skin bleibt 3 bis 5 Tage drauf.</li>
+  <li><strong>Hände desinfizieren</strong>, bevor du ans Tattoo gehst.</li>
+  <li><strong>Folie ablösen:</strong> Eine Ecke vorsichtig anheben und die Folie flach nach unten wegziehen, sodass Luft darunter kommt. Nicht wie ein normales Pflaster gegen den Strich abreißen, eher geschmeidig dehnen und abziehen.</li>
+  <li><strong>Abspülen:</strong> Mit lauwarmem Wasser gründlich abspülen, bei Bedarf kurz mit pH-neutraler Seife waschen.</li>
+  <li><strong>Trocken tupfen:</strong> Mit Küchenrolle, nicht mit dem Handtuch.</li>
+  <li><strong>Eincremen:</strong> Ab jetzt regelmäßig. Sobald es spannt, juckt oder krabbelt, sofort Creme drauf.</li>
+</ol>
+<h2>Bis zur Abheilung vermeiden</h2>
+<p>Das alles beeinflusst, wie schön dein Tattoo am Ende aussieht:</p>
+<ul class="list">
+  <li>Nicht baden, bis alles komplett abgeheilt ist, mindestens 2 Wochen.</li>
+  <li>Schwimmbad und Sauna: 4 bis 6 Wochen meiden.</li>
+  <li>Keine direkte Sonne in den ersten 4 Wochen.</li>
+  <li>Solarium bestenfalls erst nach 6 Wochen.</li>
+  <li>Strand- und Meerurlaub erst nach 6 Wochen.</li>
+</ul>
+<h2>Welche Creme?</h2>
+<p>Ich empfehle die <strong>Pegasus Tattoo Creme</strong> oder die <strong>Hustle Butter</strong>. Welche dir besser gefällt, ist Geschmackssache.</p>
+<p>Fragen? <a href="kontakt.html">Schreib mir.</a></p>''')
+
+page("kontakt.html","Kontakt",'''<h1>Kontakt</h1>
+<p>Für Terminanfragen bitte das <a href="anfrage.html">Anfrageformular</a> nutzen.</p>
+<p>Für alles andere: <a href="mailto:kleinfranziska90@gmail.com">kleinfranziska90@gmail.com</a></p>
+<p>Das Studio ist privat, Besuche gibt es nur mit vereinbartem Termin. Mit der Terminbestätigung bekommst du alles, was du für den Weg brauchst.</p>''')
+
+page("impressum.html","Impressum",'''<h1>Impressum</h1>
+<p>Angaben gemäß § 5 DDG</p>
+<p>Tea-Rex Tattoo<br>Inhaberin: Franziska Hartleb<br>Feldstr. 17<br>99831 Amt Creuzburg</p>
+<p>E-Mail: <a href="mailto:kleinfranziska90@gmail.com">kleinfranziska90@gmail.com</a><br>Telefon: 0174 6836993</p>
+<p>Umsatzsteuer: Kleinunternehmerin nach § 19 UStG, es wird keine Umsatzsteuer ausgewiesen.</p>
+<p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Franziska Hartleb, Anschrift wie oben.</p>
+<p>Besuche nur mit vereinbartem Termin.</p>''')
+
+page("datenschutz.html","Datenschutz",'''<h1>Datenschutzerklärung</h1>
+<p class="note">Entwurf ohne Gewähr, keine Rechtsberatung. Vor dem Livegang bitte einmal prüfen lassen oder mit einem Generator (z. B. eRecht24, Datenschutz-Generator.de) abgleichen.</p>
+<h2>Verantwortliche</h2>
+<p>Franziska Hartleb, Tea-Rex Tattoo<br>Feldstr. 17, 99831 Amt Creuzburg<br>E-Mail: kleinfranziska90@gmail.com, Telefon: 0174 6836993</p>
+<h2>Kurz gesagt</h2>
+<ul class="list">
+  <li>Keine Cookies, kein Tracking, keine Analyse-Tools, keine Social-Media-Plugins.</li>
+  <li>Die Schrift liegt auf dieser Website selbst, es wird keine Verbindung zu Google Fonts aufgebaut.</li>
+  <li>Daten aus deiner Anfrage nutze ich nur, um dir zu antworten und deinen Termin zu planen.</li>
+</ul>
+<h2>Hosting</h2>
+<p>Diese Website wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie Browser-Informationen, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren, funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Eine Übermittlung in die USA ist möglich. GitHub stützt sich dafür auf das EU-US Data Privacy Framework bzw. EU-Standardvertragsklauseln. Mehr dazu: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+<h2>Anfrageformular</h2>
+<p>Das Anfrageformular wird über Tally bereitgestellt (Tally BV, Belgien). Die Daten werden in der EU gespeichert. Erfasst werden: Name, Kontaktweg (Handynummer oder E-Mail), Beschreibung des Motivs, Körperstelle, ungefähre Größe, Wunschzeitraum, die Bestätigung, dass du volljährig bist, sowie Bilder oder Videos, die du freiwillig als Vorlage hochlädst.</p>
+<p>Bitte schick über das Formular keine Gesundheitsdaten. Die bespreche ich persönlich vor dem Termin.</p>
+<p>Rechtsgrundlage ist die Anbahnung eines Vertrags auf deine Anfrage hin (Art. 6 Abs. 1 lit. b DSGVO). Mit Tally besteht ein Vertrag zur Auftragsverarbeitung. Mehr dazu: <a href="https://tally.so/help/gdpr">Tally und DSGVO</a>.</p>
+<p>Das Formular ist auf der Anfrageseite eingebettet. Beim Aufruf dieser Seite lädt dein Browser es direkt von Tally, dabei wird technisch bedingt deine IP-Adresse an Tally übermittelt.</p>
+<h2>Speicherdauer</h2>
+<p>Kommt kein Termin zustande, lösche ich deine Anfrage samt Vorlagen spätestens nach 6 Monaten. Kommt ein Termin zustande, bewahre ich die Angaben so lange auf, wie es für den Termin, die Nachsorge und gesetzliche Aufbewahrungspflichten (z. B. für Rechnungen) nötig ist.</p>
+<h2>Terminkalender</h2>
+<p>Der Kalender auf der Anfrageseite zeigt nur, an welchen Tagen schon ein Termin vergeben ist. Er enthält keine Namen, Uhrzeiten oder sonstigen Angaben. Die Daten liegen als Datei auf dieser Website. Beim Anschauen wird keine Verbindung zu Google oder anderen Diensten aufgebaut.</p>
+<h2>Kontakt per E-Mail oder Telefon</h2>
+<p>Wenn du mir schreibst oder mich anrufst, verwende ich deine Angaben nur, um dein Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b oder f DSGVO).</p>
+<h2>Deine Rechte</h2>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine Einwilligung kannst du jederzeit widerrufen. Schreib mir dafür einfach eine E-Mail.</p>
+<p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Thüringer Landesbeauftragten für den Datenschutz und die Informationsfreiheit (TLfDI).</p>
+<p>Stand: Dezember 2026</p>''')
