@@ -7,7 +7,7 @@ NAME = "Tea-Rex Tattoo"
 BASE = "https://tea-rex-tattoo.github.io/"  # endgültige Adresse, für die Linkvorschau nötig
 # Gutscheine: Tally-Formular und Start-Bonus. BONUS_BIS = None schaltet den Bonus ab.
 GUTSCHEIN_TALLY = "GUTSCHEIN_ID"
-BONUS_BIS = ("2027-01-31", "31. Januar 2027", 10, "%")  # (Datum, Text, Höhe, "%" oder "€")
+BONUS_BIS = ("2027-01-31", "31. Januar 2027", 10, "€")  # (Datum, Text, Höhe, "%" oder "€")
 NAV = [("index.html","Start"),("flash.html","Flash"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("gutschein.html","Gutschein"),("nachsorge.html","Nachsorge"),("kontakt.html","Kontakt")]
 def page(fn, title, body):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in NAV)
