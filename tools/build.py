@@ -7,7 +7,7 @@ NAME = "Tea-Rex Tattoo"
 BASE = "https://tea-rex-tattoo.github.io/"  # endgültige Adresse, für die Linkvorschau nötig
 # Gutscheine: Tally-Formular und Start-Bonus. BONUS_BIS = None schaltet den Bonus ab.
 GUTSCHEIN_TALLY = "GUTSCHEIN_ID"
-BONUS_BIS = ("2027-01-31", "31. Januar 2027", 10)  # (Datum, Text, Prozent)
+BONUS_BIS = ("2027-01-31", "31. Januar 2027", 10, "%")  # (Datum, Text, Höhe, "%" oder "€")
 NAV = [("index.html","Start"),("flash.html","Flash"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("gutschein.html","Gutschein"),("nachsorge.html","Nachsorge"),("kontakt.html","Kontakt")]
 def page(fn, title, body):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in NAV)
@@ -218,17 +218,28 @@ page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
   <li>Ausgeschlafen, gegessen, kein Alkohol.</li>
 </ul>''')
 
-bonus_box = ""
+bonus_box = ""; tickets = ""
+def _wert(b):
+    if not BONUS_BIS: return b
+    _h, _art = BONUS_BIS[2], BONUS_BIS[3]
+    return b + (b*_h//100 if _art == "%" else _h)
+for _b in (50, 100, 150):
+    _extra = f'<small class="bonus">→ <b>{_wert(_b)} € Wert</b></small>' if BONUS_BIS else ""
+    tickets += f'<span class="voucher">{_b} €{_extra}</span>'
 if BONUS_BIS:
-    _d, _t, _p = BONUS_BIS
-    bonus_box = f'''<p class="note bonus" data-bis="{_d}"><strong>Start-Bonus:</strong> Bis zum {_t} gibt es {_p} % obendrauf. Du zahlst 100 €, verschenkst {100+_p} €.</p>
-<script>{{const b=document.querySelector('.bonus');if(b&&new Date()>new Date(b.dataset.bis+'T23:59:59'))b.remove()}}</script>'''
+    _d, _t, _h, _art = BONUS_BIS
+    _plus = f"{_h} %" if _art == "%" else f"{_h} €"
+    tickets += f'<span class="voucher wish">Wunsch&shy;betrag<small>ab 50 €</small><small class="bonus">+ {_plus} Bonus</small></span>'
+    bonus_box = f'''<p class="note bonus" data-bis="{_d}"><strong>Start-Bonus:</strong> Bis zum {_t} gibt es {_plus} obendrauf. Du zahlst 100 €, verschenkst {_wert(100)} €. Du zahlst 50 €, verschenkst {_wert(50)} €.</p>'''
+else:
+    tickets += '<span class="voucher wish">Wunsch&shy;betrag<small>ab 50 €</small></span>'
+_bis = BONUS_BIS[0] if BONUS_BIS else "2000-01-01"
+bonus_script = f"<script>{{if(new Date()>new Date('{_bis}T23:59:59'))document.querySelectorAll('.bonus').forEach(b=>b.remove())}}</script>"
 page("gutschein.html","Gutschein verschenken",f'''<h1>Gutschein verschenken</h1>
 <p class="lead">Jemand wünscht sich ein Tattoo, und du weißt nicht welches? Verschenk einfach Tea-Rex-Guthaben. Das Motiv sucht sich die beschenkte Person dann selbst aus.</p>
-<div class="vouchers">
-  <span class="voucher">50 €</span><span class="voucher">100 €</span><span class="voucher">150 €</span><span class="voucher wish">Wunsch&shy;betrag<small>ab 50 €</small></span>
-</div>
+<div class="vouchers">{tickets}</div>
 {bonus_box}
+{bonus_script}
 <h2>So läuft es</h2>
 <ol class="steps">
   <li>Du füllst unten das Formular aus.</li>
