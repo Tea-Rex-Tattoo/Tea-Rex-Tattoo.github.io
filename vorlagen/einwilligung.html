@@ -15,11 +15,11 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font:9.4pt/1.42 "Sniglet",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;width:210mm}
-.page{width:210mm;height:297mm;padding:13mm 15mm 11mm;position:relative;page-break-after:always;overflow:hidden}
+.page{width:210mm;height:297mm;padding:11mm 15mm 14mm;position:relative;page-break-after:always;overflow:hidden}
 .page:last-child{page-break-after:auto}
 .st{position:absolute;overflow:visible}
 /* Kopf */
-.head{display:flex;align-items:center;gap:4mm;padding-bottom:3mm;margin-bottom:4mm;border-bottom:2px solid var(--ink);position:relative}
+.head{display:flex;align-items:center;gap:4mm;padding-bottom:2.5mm;margin-bottom:3.5mm;border-bottom:2px solid var(--ink);position:relative}
 .head img{height:17mm;width:auto}
 .brand{font:20pt/1.2 "Pacifico",cursive;color:var(--pink);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:2.5px 2.5px 0 var(--ink);margin:0}
 .head .t{flex:1}
@@ -27,7 +27,7 @@ body{font:9.4pt/1.42 "Sniglet",sans-serif;color:var(--ink);-webkit-print-color-a
 .head .adr{text-align:right;font-size:8pt;color:var(--muted);line-height:1.35}
 .head::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:no-repeat left top/100% 6px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6c20-5 32 3 52-1s30-4 48 0 34 3 50-1 28-3 46 0' fill='none' stroke='%23ff7eb6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
 .head.small img{height:11mm}.head.small .brand{font-size:14pt;-webkit-text-stroke:3px var(--ink);text-shadow:2px 2px 0 var(--ink)}
-h2{font:12pt/1.1 "Cherry Bomb One",sans-serif;margin:3.6mm 0 1.8mm;display:flex;align-items:center;gap:2mm}
+h2{font:12pt/1.1 "Cherry Bomb One",sans-serif;margin:3.2mm 0 1.6mm;display:flex;align-items:center;gap:2mm}
 h2 .n{display:inline-grid;place-items:center;width:6mm;height:6mm;border:1.6px solid var(--ink);border-radius:50%;background:var(--pink2);font-size:9.5pt;flex:none}
 p{margin:0 0 1.6mm}
 b{font-weight:800}
@@ -36,13 +36,13 @@ b{font-weight:800}
 .fields{display:grid;grid-template-columns:repeat(6,1fr);gap:2.4mm 5mm}
 .f{grid-column:span 3;display:flex;flex-direction:column}
 .f.s2{grid-column:span 2}.f.s4{grid-column:span 4}.f.s6{grid-column:span 6}
-.f .line{height:6.6mm;border-bottom:1.3px solid var(--ink)}
+.f .line{height:6.2mm;border-bottom:1.3px solid var(--ink)}
 .f label{font-size:7.8pt;color:var(--muted);margin-top:.6mm}
 .box{display:inline-block;width:3.6mm;height:3.6mm;border:1.4px solid var(--ink);border-radius:1mm;vertical-align:-.6mm;margin-right:1.4mm;background:#fff}
 .opts{display:flex;flex-wrap:wrap;gap:1mm 6mm;padding-top:2mm}
 /* Gesundheitstabelle */
 table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid var(--ink);border-radius:10px 14px 9px 13px;overflow:hidden}
-th,td{text-align:left;padding:1.15mm 2.4mm;line-height:1.3;vertical-align:middle;border-bottom:1px solid var(--pink2)}
+th,td{text-align:left;padding:1mm 2.4mm;line-height:1.3;vertical-align:middle;border-bottom:1px solid var(--pink2)}
 tr:last-child td{border-bottom:0}
 th{font:9pt "Cherry Bomb One",sans-serif;background:var(--pink3);border-bottom:1.5px solid var(--ink)}
 td.yn,th.yn{width:10mm;text-align:center;padding-left:0;padding-right:0}
@@ -60,7 +60,7 @@ td .ex{font-size:7.8pt;color:var(--muted)}
 .frame.dash{border-style:dashed}
 .sig{display:grid;grid-template-columns:1fr 1fr;gap:4mm 12mm;margin-top:3mm}
 .sig .f{grid-column:auto}
-.sig .line{height:16mm}
+.sig .line{height:14mm}
 .foot{position:absolute;left:15mm;right:15mm;bottom:6mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted)}
 .foot svg{width:4.5mm;height:4.5mm;vertical-align:-1.2mm;margin-right:1mm}
 .studio{position:absolute;right:15mm;top:13mm;font:7.5pt "Sniglet";color:var(--muted)}
@@ -94,7 +94,7 @@ td .ex{font-size:7.8pt;color:var(--muted)}
   </header>
   <svg class="st" style="right:9mm;top:30mm;width:7mm;height:7mm;transform:rotate(12deg)"><use href="#d-sparkle"/></svg>
 
-  <p>Schön, dass du da bist! Bitte füll diesen Bogen <b>vor dem Stechen</b> in Ruhe und ehrlich aus. Deine Angaben helfen mir, dich sicher zu tätowieren, und bleiben natürlich unter uns.</p>
+  <p>Schön, dass du da bist! Bitte füll diesen Bogen vor dem Stechen in Ruhe und ehrlich aus. Deine Angaben bleiben unter uns.</p>
 
   <h2><span class="n">1</span>Deine Daten</h2>
   <div class="fields">
@@ -131,9 +131,16 @@ td .ex{font-size:7.8pt;color:var(--muted)}
     <tr><td>Sonnenbrand, Wunde, Muttermal oder Hautreizung an der Stelle</td><td class="yn"><span class="box"></span></td><td class="yn"><span class="box"></span></td><td class="w"></td></tr>
     <tr><td>Sonstiges, das ich wissen sollte</td><td class="yn"><span class="box"></span></td><td class="yn"><span class="box"></span></td><td class="w"></td></tr>
   </table>
-  <p class="small" style="margin-top:1.6mm">Bei manchen Punkten kann es sinnvoll sein, vorher ärztlich abzuklären, ob ein Tattoo gerade passt. Im Zweifel verschieben wir lieber.</p>
+  <p class="small" style="margin-top:1.2mm">Bei manchen Punkten kann es sinnvoll sein, vorher ärztlich abzuklären, ob ein Tattoo gerade passt. Im Zweifel verschieben wir lieber.</p>
 
-  <svg class="st" style="left:5mm;bottom:9mm;width:9mm;height:9mm;transform:rotate(-12deg)"><use href="#d-heart"/></svg>
+  <h2><span class="n">4</span>Fotos von deinem Tattoo <span class="small" style="font-family:Sniglet">(freiwillig)</span></h2>
+  <div class="frame dash">
+    <p style="margin-bottom:1.2mm">Ich darf Fotos von deinem frischen oder abgeheilten Tattoo zeigen, ohne Gesicht und ohne Namen:</p>
+    <div class="opts" style="padding-top:0"><span><span class="box"></span>ja, auf der Website und in meiner Mappe</span><span><span class="box"></span>nur in der Mappe</span><span><span class="box"></span>nein, lieber nicht</span></div>
+    <p class="small" style="margin:1.2mm 0 0">Jederzeit per Nachricht widerrufbar. Ein Nein hat keinen Einfluss auf deinen Termin.</p>
+  </div>
+
+  <svg class="st" style="left:4mm;bottom:11mm;width:8mm;height:8mm;transform:rotate(-12deg)"><use href="#d-heart"/></svg>
   <div class="foot"><span><svg><use href="#d-cup"/></svg>Tea-Rex Tattoo · Einwilligung &amp; Aufklärung</span><span>Seite 1 von 2 · bitte umblättern</span></div>
 </section>
 
@@ -145,8 +152,8 @@ td .ex{font-size:7.8pt;color:var(--muted)}
     <div class="adr">Name: _______________________________</div>
   </header>
 
-  <h2><span class="n">4</span>Aufklärung über Risiken</h2>
-  <p>Ein Tattoo ist ein Eingriff in die Haut. Auch bei sauberem Arbeiten und guter Pflege kann es zu Folgendem kommen:</p>
+  <h2><span class="n">5</span>Aufklärung über Risiken</h2>
+  <p>Ein Tattoo ist ein Eingriff in die Haut. Auch bei sauberem Arbeiten und guter Pflege kann Folgendes passieren:</p>
   <ul class="risks">
     <li>Rötung, Schwellung und Schmerzen in den ersten Tagen</li>
     <li>Entzündung oder Infektion der Wunde</li>
@@ -158,7 +165,7 @@ td .ex{font-size:7.8pt;color:var(--muted)}
     <li>Ein Tattoo ist dauerhaft. Entfernen ist teuer, schmerzhaft und gelingt oft nicht ganz.</li>
   </ul>
 
-  <h2><span class="n">5</span>Das bestätige ich</h2>
+  <h2><span class="n">6</span>Das bestätige ich</h2>
   <ul class="checks">
     <li><span class="box"></span><span>Ich bin mindestens 18 Jahre alt und habe meinen Ausweis vorgezeigt.</span></li>
     <li><span class="box"></span><span>Ich wurde vor dem Termin beraten, über die Risiken aufgeklärt und konnte alle Fragen stellen.</span></li>
@@ -168,26 +175,32 @@ td .ex{font-size:7.8pt;color:var(--muted)}
     <li><span class="box"></span><span>Die Anzahlung von 50 € wird mit dem Endpreis verrechnet. Sage ich weniger als 24 Stunden vorher ab oder erscheine nicht, verfällt sie.</span></li>
   </ul>
 
-  <h2><span class="n">6</span>Fotos von deinem Tattoo <span class="small" style="font-family:Sniglet">(freiwillig)</span></h2>
-  <div class="frame dash">
-    <p style="margin-bottom:1.6mm">Ich darf Fotos von deinem frischen oder abgeheilten Tattoo zeigen, ohne Gesicht und ohne Namen:</p>
-    <div class="opts" style="padding-top:0"><span><span class="box"></span>ja, auf der Website und in meiner Mappe</span><span><span class="box"></span>nur in der Mappe</span><span><span class="box"></span>nein, lieber nicht</span></div>
-    <p class="small" style="margin:1.6mm 0 0">Du kannst das jederzeit per Nachricht widerrufen, dann nehme ich die Fotos runter. Ein Nein hat keinen Einfluss auf deinen Termin.</p>
+  <h2><span class="n">7</span>Einwilligung zur Datenspeicherung</h2>
+  <div class="frame">
+    <p style="font-size:8.6pt;margin-bottom:1.4mm">Damit ich deinen Termin und die Nachsorge betreuen kann, speichere ich deine Daten so:</p>
+    <ul class="risks" style="grid-template-columns:1fr;gap:.8mm;font-size:8.6pt;margin-bottom:1.8mm">
+      <li><b>Digital in meiner Kundenliste</b> (Notion, Anbieter Notion Labs Inc., USA): Name, Kontaktdaten, Termin, Motiv, Körperstelle und Preis. <b>Keine Gesundheitsangaben.</b></li>
+      <li><b>Nur auf diesem Papierbogen:</b> deine Gesundheitsangaben. Der Bogen wird verschlossen aufbewahrt und nicht digitalisiert.</li>
+      <li><b>Aufbewahrung:</b> 3 Jahre ab Ende des Jahres deines Termins, damit ich bei Rückfragen nachweisen kann, dass du aufgeklärt wurdest. Danach lösche ich die Daten und vernichte den Bogen. Rechnungsdaten bewahre ich so lange auf, wie das Steuerrecht es verlangt.</li>
+      <li>Ich gebe nichts an Dritte weiter. Du hast das Recht auf Auskunft, Berichtigung und Löschung und kannst deine Einwilligung jederzeit per Nachricht für die Zukunft widerrufen.</li>
+    </ul>
+    <ul class="checks" style="font-size:8.8pt">
+      <li><span class="box"></span><span>Ich willige ein, dass meine Kontakt-, Termin- und Motivdaten wie oben beschrieben gespeichert werden (Art. 6 Abs. 1 a DSGVO).</span></li>
+      <li><span class="box"></span><span>Ich willige ausdrücklich ein, dass meine Gesundheitsangaben auf diesem Bogen gespeichert werden (Art. 9 Abs. 2 a DSGVO).</span></li>
+    </ul>
+    <div class="sig" style="margin-top:0;gap:0 12mm"><div class="f"><span class="line" style="height:9mm"></span><label>Unterschrift Kundin / Kunde (Einwilligung Datenspeicherung)</label></div><div class="f" style="justify-content:flex-end"><p class="small" style="margin:0;font-size:7.6pt">Mehr dazu: tea-rex-tattoo.github.io/datenschutz.html</p></div></div>
   </div>
-
-  <h2><span class="n">7</span>Datenschutz</h2>
-  <p class="small" style="color:var(--ink);font-size:8.5pt">Mit deiner Unterschrift willigst du ausdrücklich ein, dass ich deine Angaben, auch die zur Gesundheit, für deinen Termin und die Nachsorge verarbeite (Art. 6 Abs. 1 a und Art. 9 Abs. 2 a DSGVO). Der Bogen wird nur in Papierform gesammelt, verschlossen aufbewahrt und nicht an Dritte weitergegeben. Ich bewahre ihn 3 Jahre ab Ende des Jahres deines Termins auf, damit ich bei Rückfragen oder Reklamationen nachweisen kann, dass du aufgeklärt wurdest. Danach wird er vernichtet. Du hast das Recht auf Auskunft, Berichtigung und Löschung, soweit keine Aufbewahrung nötig ist. Die Einwilligung kannst du jederzeit für die Zukunft widerrufen. Mehr dazu: tea-rex-tattoo.github.io/datenschutz.html</p>
 
   <h2><span class="n">8</span>Unterschriften</h2>
   <p>Ich habe alles gelesen, verstanden und bin mit dem Tätowieren einverstanden.</p>
-  <div class="sig">
-    <div class="f" style="grid-column:1/-1;width:50%"><span class="line" style="height:10mm"></span><label>Ort, Datum</label></div>
+  <div class="sig" style="grid-template-columns:.8fr 1fr 1fr;gap:0 7mm">
+    <div class="f"><span class="line"></span><label>Ort, Datum</label></div>
     <div class="f"><span class="line"></span><label>Unterschrift Kundin / Kunde</label></div>
-    <div class="f"><span class="line"></span><label>Unterschrift Tätowiererin (Franziska Hartleb)</label></div>
+    <div class="f"><span class="line"></span><label>Unterschrift Tätowiererin</label></div>
   </div>
 
-  <svg class="st" style="right:6mm;bottom:15mm;width:12mm;height:12mm;transform:rotate(14deg)"><use href="#d-star"/></svg>
-  <svg class="st" style="right:20mm;bottom:19mm;width:6mm;height:6mm"><use href="#d-sparkle"/></svg>
+  <svg class="st" style="right:6mm;bottom:12mm;width:12mm;height:12mm;transform:rotate(14deg)"><use href="#d-star"/></svg>
+  <svg class="st" style="right:20mm;bottom:16mm;width:6mm;height:6mm"><use href="#d-sparkle"/></svg>
   <div class="foot"><span><svg><use href="#d-cup"/></svg>Tea-Rex Tattoo · gestochen mit Liebe und viel Tee</span><span>Seite 2 von 2</span></div>
 </section>
 </body>
