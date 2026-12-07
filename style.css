@@ -226,3 +226,5 @@ main h1{hyphens:auto;overflow-wrap:break-word}@media(max-width:46rem){main h1{fo
 .voucher small{display:block;font:400 .85rem "Sniglet",sans-serif;margin-top:.2rem}
 .voucher small.bonus{font-size:.85rem;white-space:nowrap;max-width:78%;background:#fff7fa;border:1.5px solid var(--ink);border-radius:8px;padding:0 .4rem;margin-top:.3rem}
 .voucher{min-height:96px}
+a.voucher{text-decoration:none;color:var(--ink);cursor:pointer;transition:transform .12s}
+a.voucher:hover,a.voucher:focus-visible{transform:rotate(0) scale(1.04)}

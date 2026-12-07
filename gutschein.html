@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -44,12 +44,12 @@
 <main>
 <h1>Gutschein verschenken</h1>
 <p class="lead">Jemand wünscht sich ein Tattoo, und du weißt nicht welches? Verschenk einfach Tea-Rex-Guthaben. Das Motiv sucht sich die beschenkte Person dann selbst aus.</p>
-<div class="vouchers"><span class="voucher">50 €<small class="bonus">→ <b>60 € Wert</b></small></span><span class="voucher">100 €<small class="bonus">→ <b>110 € Wert</b></small></span><span class="voucher">150 €<small class="bonus">→ <b>160 € Wert</b></small></span><span class="voucher wish">Wunsch&shy;betrag<small>ab 50 €</small><small class="bonus">+ 10 € Bonus</small></span></div>
+<div class="vouchers"><a class="voucher" href="anfrage.html?gutschein=50#anfrage">50 €<small class="bonus">→ <b>60 € Wert</b></small></a><a class="voucher" href="anfrage.html?gutschein=100#anfrage">100 €<small class="bonus">→ <b>110 € Wert</b></small></a><a class="voucher" href="anfrage.html?gutschein=150#anfrage">150 €<small class="bonus">→ <b>160 € Wert</b></small></a><a class="voucher wish" href="anfrage.html?gutschein=wunsch#anfrage">Wunsch&shy;betrag<small>ab 50 €</small><small class="bonus">+ 10 € Bonus</small></a></div>
 <p class="note bonus" data-bis="2027-01-31"><strong>Start-Bonus:</strong> Bis zum 31. Januar 2027 gibt es 10 € obendrauf. Du zahlst 100 €, verschenkst 110 €. Du zahlst 50 €, verschenkst 60 €.</p>
 <script>{if(new Date()>new Date('2027-01-31T23:59:59'))document.querySelectorAll('.bonus').forEach(b=>b.remove())}</script>
 <h2>So läuft es</h2>
 <ol class="steps">
-  <li>Du füllst unten das Formular aus.</li>
+  <li>Tipp oben auf einen Betrag. Du landest im Anfrageformular, dein Gutschein ist dort schon eingetragen.</li>
   <li>Ich melde mich innerhalb von 2 Tagen mit den Zahlungsdetails. Zahlen kannst du bar oder per Überweisung.</li>
   <li>Sobald bezahlt ist, bekommst du den Gutschein als PDF zum Ausdrucken oder gedruckt zum Abholen.</li>
 </ol>
@@ -62,19 +62,7 @@
   <li>Die beschenkte Person muss beim Termin volljährig sein.</li>
   <li>Einlösen: einfach eine <a href="anfrage.html">Anfrage</a> stellen und die Gutscheinnummer dazuschreiben.</li>
 </ul>
-<h2 id="bestellen">Gutschein bestellen</h2>
-<div class="tally-wrap">
-  <iframe data-tally-src="https://tally.so/embed/GUTSCHEIN_ID?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1200" frameborder="0" marginheight="0" marginwidth="0" title="Gutschein bestellen bei Tea-Rex Tattoo"></iframe>
-</div>
-<p class="hint">Formular lädt nicht? <a href="https://tally.so/r/GUTSCHEIN_ID">Hier direkt öffnen</a>.</p>
-<script>
-{
-  const s=document.createElement('script');s.src='https://tally.so/widgets/embed.js';
-  s.onload=()=>{if(window.Tally)Tally.loadEmbeds()};
-  s.onerror=()=>document.querySelectorAll('iframe[data-tally-src]').forEach(f=>f.src=f.dataset.tallySrc);
-  document.body.appendChild(s);
-}
-</script>
+<p><a class="btn" href="anfrage.html?gutschein=100#anfrage">Gutschein bestellen</a></p>
 </main>
 </div>
 <footer>
