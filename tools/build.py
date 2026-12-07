@@ -5,7 +5,10 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 NAME = "Tea-Rex Tattoo"
 BASE = "https://tea-rex-tattoo.github.io/"  # endgültige Adresse, für die Linkvorschau nötig
-NAV = [("index.html","Start"),("flash.html","Flash"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("nachsorge.html","Nachsorge"),("kontakt.html","Kontakt")]
+# Gutscheine: Tally-Formular und Start-Bonus. BONUS_BIS = None schaltet den Bonus ab.
+GUTSCHEIN_TALLY = "GUTSCHEIN_ID"
+BONUS_BIS = ("2027-01-31", "31. Januar 2027", 10)  # (Datum, Text, Prozent)
+NAV = [("index.html","Start"),("flash.html","Flash"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("gutschein.html","Gutschein"),("nachsorge.html","Nachsorge"),("kontakt.html","Kontakt")]
 def page(fn, title, body):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html = f'''<!DOCTYPE html>
@@ -17,7 +20,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -77,6 +80,10 @@ page("index.html","Start",f'''<section class="hero">
 <section>
   <h2>Gerade frei</h2>
   <p>Fertige Motive, die auf eine Haut warten: <a href="flash.html">zu den Flash-Motiven</a>.</p>
+</section>
+<section>
+  <h2>Was zum Verschenken?</h2>
+  <p>Ein Tattoo-Gutschein in Wunschhöhe, hübsch verpackt als PDF oder gedruckt: <a href="gutschein.html">Gutschein verschenken</a>.</p>
 </section>''')
 
 FLASH = [('depresso', 'Depresso', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('pechvogel', 'Pechvogel', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('frosch-im-glas', 'Frosch im Glas', 'ca. 10 × 10 cm<br>Black &amp; Grey 220 € · bunt 400 €'), ('panic-at-the-disco', 'Panic at the Disco', 'ca. 15 × 15 cm<br>nur Black &amp; Grey · 320 €'), ('stichling', 'Stichling', 'ca. 20 × 20 cm<br>Black &amp; Grey 420 € · bunt 720 €<br><small>bunt ggf. in zwei Sitzungen</small>')]
@@ -211,6 +218,46 @@ page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
   <li>Ausgeschlafen, gegessen, kein Alkohol.</li>
 </ul>''')
 
+bonus_box = ""
+if BONUS_BIS:
+    _d, _t, _p = BONUS_BIS
+    bonus_box = f'''<p class="note bonus" data-bis="{_d}"><strong>Start-Bonus:</strong> Bis zum {_t} gibt es {_p} % obendrauf. Du zahlst 100 €, verschenkst {100+_p} €.</p>
+<script>{{const b=document.querySelector('.bonus');if(b&&new Date()>new Date(b.dataset.bis+'T23:59:59'))b.remove()}}</script>'''
+page("gutschein.html","Gutschein verschenken",f'''<h1>Gutschein verschenken</h1>
+<p class="lead">Jemand wünscht sich ein Tattoo, und du weißt nicht welches? Verschenk einfach Tea-Rex-Guthaben. Das Motiv sucht sich die beschenkte Person dann selbst aus.</p>
+<div class="vouchers">
+  <span class="voucher">50 €</span><span class="voucher">100 €</span><span class="voucher">150 €</span><span class="voucher wish">Wunsch&shy;betrag<small>ab 50 €</small></span>
+</div>
+{bonus_box}
+<h2>So läuft es</h2>
+<ol class="steps">
+  <li>Du füllst unten das Formular aus.</li>
+  <li>Ich melde mich innerhalb von 2 Tagen mit den Zahlungsdetails. Zahlen kannst du bar oder per Überweisung.</li>
+  <li>Sobald bezahlt ist, bekommst du den Gutschein als PDF zum Ausdrucken oder gedruckt zum Abholen.</li>
+</ol>
+<h2>Gut zu wissen</h2>
+<ul class="list">
+  <li>Gültig 3 Jahre: bis zum 31. Dezember des dritten Jahres nach dem Kauf.</li>
+  <li>Einlösbar für alle Tattoos bei {NAME}, auch für Flash-Motive, die Anzahlung und Entwürfe ohne Wasserzeichen.</li>
+  <li>Was übrig bleibt, bleibt als Guthaben auf dem Gutschein.</li>
+  <li>Keine Barauszahlung. Weiterverschenken ist erlaubt.</li>
+  <li>Die beschenkte Person muss beim Termin volljährig sein.</li>
+  <li>Einlösen: einfach eine <a href="anfrage.html">Anfrage</a> stellen und die Gutscheinnummer dazuschreiben.</li>
+</ul>
+<h2 id="bestellen">Gutschein bestellen</h2>
+<div class="tally-wrap">
+  <iframe data-tally-src="https://tally.so/embed/{GUTSCHEIN_TALLY}?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1200" frameborder="0" marginheight="0" marginwidth="0" title="Gutschein bestellen bei {NAME}"></iframe>
+</div>
+<p class="hint">Formular lädt nicht? <a href="https://tally.so/r/{GUTSCHEIN_TALLY}">Hier direkt öffnen</a>.</p>
+<script>
+{{
+  const s=document.createElement('script');s.src='https://tally.so/widgets/embed.js';
+  s.onload=()=>{{if(window.Tally)Tally.loadEmbeds()}};
+  s.onerror=()=>document.querySelectorAll('iframe[data-tally-src]').forEach(f=>f.src=f.dataset.tallySrc);
+  document.body.appendChild(s);
+}}
+</script>''')
+
 page("nachsorge.html","Nachsorge",'''<h1>Nachsorge</h1>
 <p>Dein neues Tattoo bekommt bei mir eine <strong>Second Skin</strong> (Suprasorb F). Das ist eine Art Duschpflaster, unter dem die Haut feucht abheilt. So geht es weiter:</p>
 <ol class="steps">
@@ -263,6 +310,9 @@ page("datenschutz.html","Datenschutz",'''<h1>Datenschutz&shy;erklärung</h1>
 <p>Bitte schick über das Formular keine Gesundheitsdaten. Die bespreche ich persönlich vor dem Termin.</p>
 <p>Rechtsgrundlage ist die Anbahnung eines Vertrags auf deine Anfrage hin (Art. 6 Abs. 1 lit. b DSGVO). Mit Tally besteht ein Vertrag zur Auftragsverarbeitung. Mehr dazu: <a href="https://tally.so/help/gdpr">Tally und DSGVO</a>.</p>
 <p>Das Formular ist auf der Anfrageseite eingebettet. Beim Aufruf dieser Seite lädt dein Browser es direkt von Tally, dabei wird technisch bedingt deine IP-Adresse an Tally übermittelt.</p>
+<h2>Gutschein-Bestellung</h2>
+<p>Gutscheine bestellst du ebenfalls über ein Formular von Tally (siehe oben). Erfasst werden: dein Name, dein Kontaktweg (Handynummer oder E-Mail), der Betrag, die gewünschte Zahlungsart und wie der Gutschein zu dir kommen soll, sowie freiwillig der Name der beschenkten Person und ein kurzer Gruß für den Gutschein.</p>
+<p>Ich nutze die Angaben, um dir die Zahlungsdetails zu schicken, den Gutschein auszustellen und ihn später beim Einlösen zuzuordnen. Rechtsgrundlage ist der Kaufvertrag (Art. 6 Abs. 1 lit. b DSGVO). Bankdaten schicke ich dir erst nach der Bestellung direkt, sie stehen nicht auf der Website. Ausgestellte Gutscheine (Nummer, Betrag, Käufer, Restwert) bewahre ich auf, bis sie eingelöst oder abgelaufen sind, und Zahlungsbelege so lange, wie es das Steuerrecht verlangt.</p>
 <h2>Speicherdauer</h2>
 <p>Kommt kein Termin zustande, lösche ich deine Anfrage samt Vorlagen spätestens nach 6 Monaten. Kommt ein Termin zustande, bewahre ich die Angaben so lange auf, wie es für den Termin, die Nachsorge und gesetzliche Aufbewahrungspflichten (z. B. für Rechnungen) nötig ist.</p>
 <h2>Terminkalender</h2>
