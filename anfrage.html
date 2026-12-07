@@ -34,40 +34,86 @@
 <p class="note">Bitte schick hier <strong>keine Gesundheitsangaben</strong> (Allergien, Medikamente, Erkrankungen). Das besprechen wir persönlich vor dem Termin.</p>
 <p class="note"><strong>Termine bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr und am Wochenende.</p>
 <section class="cal" aria-labelledby="cal-h">
-  <h2 id="cal-h">Wann ist schon belegt?</h2>
+  <h2 id="cal-h">Wunschtermin aussuchen</h2>
   <div class="cal-head">
     <button type="button" class="cal-nav" id="cal-prev" aria-label="Vorheriger Monat">‹</button>
     <strong id="cal-title" aria-live="polite"></strong>
     <button type="button" class="cal-nav" id="cal-next" aria-label="Nächster Monat">›</button>
   </div>
   <div class="cal-grid" id="cal-grid"></div>
-  <p class="cal-legend"><span class="dot busy"></span> belegt <span class="dot free"></span> noch frei. Frei heißt nicht fest zugesagt, ich melde mich mit einem Termin.</p>
+  <div class="slots" id="cal-slots" hidden>
+    <p class="slots-title" id="slots-title"></p>
+    <div class="slot-list" id="slot-list"></div>
+  </div>
+  <p class="cal-legend"><span class="dot busy"></span> ausgebucht <span class="dot part"></span> teilweise belegt <span class="dot free"></span> frei. Tipp auf einen Tag, dann such dir eine Uhrzeit aus. Das ist eine Anfrage, fest ist der Termin erst, wenn ich ihn bestätige.</p>
 </section>
 <script>
 {
+  // Uhrzeiten, die angeboten werden: Mo–Fr und Sa/So
+  const WERKTAG=['16:30','17:00','17:30','18:00','18:30'];
+  const WOCHENENDE=['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00'];
   const grid=document.getElementById('cal-grid'),title=document.getElementById('cal-title');
+  const box=document.getElementById('cal-slots'),stitle=document.getElementById('slots-title'),slist=document.getElementById('slot-list');
   const names=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-  const today=new Date();today.setHours(0,0,0,0);
-  let view=new Date(today.getFullYear(),today.getMonth(),1),busy=new Set();
-  const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const wds=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const now=new Date(),today=new Date(now);today.setHours(0,0,0,0);
+  let view=new Date(today.getFullYear(),today.getMonth(),1),busy={},picked=null;
+  const p2=n=>String(n).padStart(2,'0');
+  const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+  const slotsFor=d=>(d.getDay()%6===0?WOCHENENDE:WERKTAG);
+  function taken(d,t){
+    const b=busy[key(d)];if(!b)return false;if(b==='ganz')return true;
+    if(+d===+today&&t<=p2(now.getHours())+':'+p2(now.getMinutes()))return true;
+    return b.some(([a,e])=>t>=a&&t<e);
+  }
+  function state(d){
+    if(d<today)return 'past';
+    const sl=slotsFor(d),free=sl.filter(t=>!taken(d,t)&&!(+d===+today&&t<=p2(now.getHours())+':'+p2(now.getMinutes())));
+    if(!free.length)return 'busy';
+    return free.length<sl.length?'part':'free';
+  }
   function draw(){
     title.textContent=names[view.getMonth()]+' '+view.getFullYear();
     let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(t=>'<span class="wd">'+t+'</span>').join('');
     const off=(view.getDay()+6)%7;for(let i=0;i<off;i++)h+='<span></span>';
     const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
-    for(let d=1;d<=days;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d);
-      const c=dt<today?'past':busy.has(key(dt))?'busy':'free';
-      h+='<span class="day '+c+'" title="'+(c==='busy'?'belegt':c==='free'?'frei':'')+'">'+d+'</span>';}
+    for(let d=1;d<=days;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d),c=state(dt),k=key(dt);
+      const sel=picked===k?' sel':'';
+      h+=(c==='free'||c==='part')
+        ?'<button type="button" class="day '+c+sel+'" data-k="'+k+'" aria-label="'+d+'. '+names[dt.getMonth()]+(c==='part'?', teilweise belegt':', frei')+'">'+d+'</button>'
+        :'<span class="day '+c+'"'+(c==='busy'?' title="ausgebucht"':'')+'>'+d+'</span>';}
     grid.innerHTML=h;
     document.getElementById('cal-prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
   }
+  function showDay(k){
+    picked=k;draw();
+    const [y,m,dd]=k.split('-').map(Number),d=new Date(y,m-1,dd);
+    stitle.textContent=wds[d.getDay()]+', '+dd+'. '+names[m-1]+': Uhrzeit wählen';
+    slist.innerHTML=slotsFor(d).map(t=>taken(d,t)||(+d===+today&&t<=p2(now.getHours())+':'+p2(now.getMinutes()))
+      ?'<span class="slot off" title="belegt">'+t+'</span>'
+      :'<button type="button" class="slot" data-t="'+t+'">'+t+'</button>').join('');
+    box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  grid.addEventListener('click',e=>{const b=e.target.closest('button.day');if(b)showDay(b.dataset.k)});
+  slist.addEventListener('click',e=>{
+    const b=e.target.closest('button.slot');if(!b)return;
+    const [y,m,dd]=picked.split('-').map(Number),d=new Date(y,m-1,dd);
+    const text=wds[d.getDay()]+', '+p2(dd)+'.'+p2(m)+'.'+y+', '+b.dataset.t+' Uhr';
+    slist.querySelectorAll('.slot').forEach(x=>x.classList.toggle('sel',x===b));
+    const f=document.querySelector('iframe[data-tally-src]');
+    if(f){const u=f.dataset.tallySrc.split('&termin=')[0]+'&termin='+encodeURIComponent(text);f.dataset.tallySrc=u;f.src=u;}
+    const n=document.getElementById('picked');n.textContent='Dein Wunschtermin: '+text+'. Ist unten im Formular schon eingetragen.';n.hidden=false;
+    document.getElementById('anfrage').scrollIntoView({behavior:'smooth'});
+  });
   document.getElementById('cal-prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()};
   document.getElementById('cal-next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()};
   draw();
-  fetch('belegt.json',{cache:'no-store'}).then(r=>r.json()).then(a=>{busy=new Set(a.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)));draw()}).catch(()=>{});
+  fetch('belegt.json',{cache:'no-store'}).then(r=>r.json()).then(a=>{
+    if(Array.isArray(a)){busy={};a.forEach(x=>busy[x]='ganz')}else busy=a||{};draw()}).catch(()=>{});
 }
 </script>
-<h2>Deine Anfrage</h2>
+<h2 id="anfrage">Deine Anfrage</h2>
+<p class="note" id="picked" hidden></p>
 <div class="tally-wrap">
   <iframe data-tally-src="https://tally.so/embed/X5DG2L?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1400" frameborder="0" marginheight="0" marginwidth="0" title="Anfrage Tea-Rex Tattoo"></iframe>
 </div>
