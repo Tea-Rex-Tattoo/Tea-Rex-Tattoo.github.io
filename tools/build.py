@@ -1,4 +1,6 @@
 import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from deco import SYMBOLS, STICKERS
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 NAME = "Tea-Rex Tattoo"
@@ -15,7 +17,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -31,16 +33,20 @@ def page(fn, title, body):
 <link rel="apple-touch-icon" href="icon.png">
 </head>
 <body>
+{SYMBOLS}
 <header class="top">
   <a class="logo" href="index.html"><img src="logo-dino.webp" alt="" width="160" height="151">{NAME}</a>
   <nav class="desk">{nav}</nav>
   <details class="menu"><summary>Menü</summary><nav>{nav}</nav></details>
 </header>
+<div class="stage">
+{STICKERS}
 <main>
 {body}
 </main>
+</div>
 <footer>
-  <p>{NAME} · Tattoos nach Termin</p>
+  <p class="foot-doodle"><svg class="fd" aria-hidden="true"><use href="#d-cup"/></svg> {NAME} · gestochen mit Liebe und viel Tee</p>
   <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
 </body>

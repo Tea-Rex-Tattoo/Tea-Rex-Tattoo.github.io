@@ -132,3 +132,83 @@ button.day:hover,button.day:focus-visible{background:var(--pink2);outline:none}
 .slot.sel{background:var(--pink);color:#fff}
 .slot.off{display:grid;place-items:center;background:#f3e6ec;color:#b59aa8;border-color:#e3cfd9;box-shadow:none;text-decoration:line-through;cursor:default}
 .slot{font:700 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+
+/* ============ Niedlich-Modus: Sticker, Tape, Kritzel ============ */
+:root{--mint:#a6e8cf}
+body{background-color:var(--bg);background-image:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23ffb3d1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 26c-5-4-9-7-9-11 0-3 3-5 5-4 2 0 3 2 4 3 1-1 2-3 4-3 3 0 5 2 4 5 0 3-4 6-8 10Z'/%3E%3Cpath d='M88 18l2 5 5 1-4 3 1 5-4-3-5 3 1-5-4-3 5-1Z'/%3E%3Cpath d='M70 88c4 0 4-6 8-6s4 6 8 6'/%3E%3Ccircle cx='28' cy='92' r='3'/%3E%3Ccircle cx='104' cy='62' r='2'/%3E%3Cpath d='M52 56l3 3m0-3-3 3'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:120px 120px}
+
+.stage{position:relative;max-width:var(--max);margin:1.8rem auto 1rem}
+.stage main{margin:0;position:relative;z-index:1;border-width:3px;
+ border-radius:26px 34px 22px 38px / 32px 22px 36px 24px;box-shadow:7px 8px 0 var(--ink)}
+@media(max-width:46rem){.stage{margin:1.6rem .9rem 1rem}.stage main{margin:0;box-shadow:5px 6px 0 var(--ink)}}
+
+/* Washi-Tape oben an den Ecken */
+.stage main::before,.stage main::after{content:"";position:absolute;top:-16px;width:104px;height:30px;z-index:3;opacity:.92;
+ border-left:2px dashed rgba(59,21,52,.25);border-right:2px dashed rgba(59,21,52,.25);
+ clip-path:polygon(0 8%,6% 0,12% 10%,18% 0,24% 9%,100% 0,94% 100%,88% 90%,82% 100%,76% 92%,0 100%)}
+.stage main::before{left:-22px;transform:rotate(-14deg);
+ background:repeating-linear-gradient(45deg,var(--spark) 0 9px,#fff3a8 9px 18px)}
+.stage main::after{right:-20px;transform:rotate(11deg);
+ background:repeating-linear-gradient(-45deg,var(--mint) 0 8px,#d8f7ea 8px 16px)}
+
+/* Sticker rund ums Fenster */
+.st{position:absolute;z-index:2;pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 0 rgba(59,21,52,.22))}
+.st use{transform-box:fill-box}
+.s1{width:58px;height:54px;left:-34px;top:70px;transform:rotate(-16deg)}
+.s2{width:62px;height:62px;right:-36px;top:42px;transform:rotate(12deg)}
+.s3{width:92px;height:58px;right:-64px;top:260px}
+.s4{width:84px;height:84px;left:-58px;bottom:120px;transform:rotate(-6deg)}
+.s5{width:30px;height:30px;left:-30px;top:12px}
+.s6{width:52px;height:52px;right:-30px;bottom:60px;transform:rotate(18deg)}
+.s7{width:48px;height:58px;left:-40px;top:360px;transform:rotate(10deg)}
+.s8{width:66px;height:38px;right:-44px;top:540px;transform:rotate(-20deg)}
+.s9{width:24px;height:24px;right:-22px;top:220px}
+.s10{width:34px;height:32px;right:22%;bottom:-20px;transform:rotate(14deg)}
+.s11{width:40px;height:40px;left:18%;bottom:-22px;transform:rotate(-12deg)}
+/* Handy: weniger, kleinere Sticker, die nur am Rand hervorlugen */
+@media(max-width:46rem){
+ .st{transform-origin:center}
+ .s1{width:40px;height:38px;left:-14px;top:-18px}
+ .s2{width:44px;height:44px;right:-12px;top:56px}
+ .s3,.s7,.s8,.s9{display:none}
+ .s4{width:56px;height:56px;left:-18px;bottom:-26px}
+ .s5{width:22px;height:22px;left:auto;right:30%;top:-14px}
+ .s6{width:38px;height:38px;right:-14px;bottom:30%}
+ .s10{width:28px;height:26px;right:14%;bottom:-16px}
+ .s11{display:none}
+ .stage main::before,.stage main::after{width:78px;height:24px;top:-12px}
+ .stage main::before{left:auto;right:58%;}
+ .stage main::after{right:-10px}
+}
+@media(min-width:46rem) and (max-width:56rem){.s3,.s8{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .s2,.s5,.s9{animation:twinkle 3.2s ease-in-out infinite}
+ .s3{animation:float 6s ease-in-out infinite}
+ .s1,.s10{animation:beat 2.4s ease-in-out infinite}
+}
+@keyframes twinkle{0%,100%{scale:1}50%{scale:1.15}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:-6px 4px}}
+@keyframes beat{0%,100%{scale:1}12%{scale:1.12}24%{scale:1}}
+
+/* Kritzel-Unterstreichung unter Überschriften */
+main h2{display:inline-block;padding-bottom:.35rem;background:no-repeat left bottom/100% 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6c20-5 32 3 52-1s30-4 48 0 34 3 50-1 28-3 46 0' fill='none' stroke='%23ff7eb6' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E")}
+main h1{position:relative}
+main > h1:first-child::after{content:"";display:inline-block;width:.9em;height:.9em;margin-left:.3em;vertical-align:.05em;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3c1.5 9 4 13.5 15 17-11 3.5-13.5 8-15 17-1.5-9-4-13.5-15-17 11-3.5 13.5-8 15-17Z' fill='%23ffe066' stroke='%233b1534' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Notizzettel statt glatter Kästen */
+.note{border-radius:4px 14px 6px 16px;transform:rotate(-.6deg);box-shadow:3px 3px 0 rgba(59,21,52,.15);position:relative}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:16px;margin-left:-28px;background:rgba(255,194,219,.85);transform:rotate(-3deg);border-left:1.5px dashed rgba(59,21,52,.25);border-right:1.5px dashed rgba(59,21,52,.25)}
+.steps li{border-radius:12px 18px 10px 20px}
+.steps li:nth-child(odd){transform:rotate(-.4deg)}.steps li:nth-child(even){transform:rotate(.4deg)}
+.list li::before{content:"";width:1em;height:1em;top:.55rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 60'%3E%3Cpath d='M32 54C20 45 6 35 7 20 8 10 17 5 25 8c4 1.5 6 5 7 8 1.5-4 4-7.5 8.5-8.6C49 5.6 58 11 57 22 55.5 36 43 45 32 54Z' fill='%23ff7eb6' stroke='%233b1534' stroke-width='5'/%3E%3C/svg%3E") center/contain no-repeat}
+.cal,.tally-wrap{border-radius:20px 28px 18px 30px / 26px 18px 28px 20px}
+.card{border-radius:14px 20px 12px 22px}
+.card::after{content:"";position:absolute}
+.btn{border-radius:28px 34px 30px 26px / 30px 26px 34px 28px}
+
+/* Fußzeile */
+.foot-doodle{display:flex;align-items:center;justify-content:center;gap:.4rem}
+.fd{width:30px;height:30px}
