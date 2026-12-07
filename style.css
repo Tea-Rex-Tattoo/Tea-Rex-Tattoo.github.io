@@ -131,3 +131,4 @@ button.day:hover,button.day:focus-visible{background:var(--pink2);outline:none}
 .slot:hover,.slot:focus-visible{background:var(--pink2);outline:none}
 .slot.sel{background:var(--pink);color:#fff}
 .slot.off{display:grid;place-items:center;background:#f3e6ec;color:#b59aa8;border-color:#e3cfd9;box-shadow:none;text-decoration:line-through;cursor:default}
+.slot{font:700 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
