@@ -165,6 +165,7 @@ page("anfrage.html","Anfrage",'''<h1>Anfrage</h1>
 }
 </script>
 <h2 id="anfrage">Deine Anfrage</h2>
+<p class="hint">Gut zu wissen: Entwürfe zeige ich dir beim Termin. Vorab per Handy verschicke ich sie nur gegen 20 €, damit mein Motiv nicht woanders gestochen wird.</p>
 <p class="note" id="picked" hidden></p>
 <div class="tally-wrap">
   <iframe data-tally-src="https://tally.so/embed/X5DG2L?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1400" frameborder="0" marginheight="0" marginwidth="0" title="Anfrage Tea-Rex Tattoo"></iframe>
@@ -200,6 +201,7 @@ page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
 <ul class="list">
   <li>Nur ab 18, bitte Ausweis mitbringen.</li>
   <li>Absagen oder verschieben bis spätestens 24 Stunden vorher. Danach verfällt die Anzahlung.</li>
+  <li>Entwürfe zeige ich dir beim Termin. Per Handy verschicke ich keine Vorlagen. Möchtest du deinen Entwurf vorab zugeschickt haben, kostet das 20 €. So bleibt mein Motiv da, wo es hingehört: bei mir und dann auf dir. 😉</li>
   <li>Ausgeschlafen, gegessen, kein Alkohol.</li>
 </ul>''')
 
