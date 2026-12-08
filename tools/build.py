@@ -291,6 +291,7 @@ page("gutschein.html","Gutschein verschenken",f'''<h1>Gutschein verschenken</h1>
   <li>Einlösbar für alle Tattoos bei {NAME}, auch für Flash-Motive, die Anzahlung und Entwürfe ohne Wasserzeichen.</li>
   <li>Was übrig bleibt, bleibt als Guthaben auf dem Gutschein.</li>
   <li>Keine Barauszahlung. Weiterverschenken ist erlaubt.</li>
+  <li>Du hast es dir anders überlegt? Du kannst den Kauf innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Eine kurze Nachricht oder Mail an <a href="mailto:kleinfranziska90@gmail.com">kleinfranziska90@gmail.com</a> reicht, dann bekommst du dein Geld zurück.</li>
   <li>Die beschenkte Person muss beim Termin volljährig sein.</li>
   <li>Einlösen: einfach eine <a href="anfrage.html">Anfrage</a> stellen und die Gutscheinnummer dazuschreiben.</li>
 </ul>
