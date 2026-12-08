@@ -238,6 +238,7 @@ page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
 <ul class="list">
   <li>Nur ab 18, bitte Ausweis mitbringen.</li>
   <li>Absagen oder verschieben bis spätestens 24 Stunden vorher. Danach verfällt die Anzahlung.</li>
+  <li>Krank? Sag so früh wie möglich Bescheid, dann verschieben wir einmal kostenlos und die Anzahlung bleibt stehen. Wer ohne Nachricht nicht kommt, verliert sie.</li>
   <li>Entwürfe und Bilder schicke ich dir mit Wasserzeichen. Ohne Wasserzeichen bekommst du sie für 20 €, die beim Termin angerechnet werden. So bleibt mein Motiv da, wo es hingehört: bei mir und dann auf dir. 😉</li>
   <li>Ausgeschlafen, gegessen, kein Alkohol.</li>
 </ul>''')
@@ -313,6 +314,7 @@ page("faq.html","FAQ",'''<h1>Häufige Fragen</h1>
   <details class="faq"><summary>Was kostet ein Tattoo?</summary><p>Flash-Motive haben einen Festpreis, der direkt beim <a href="flash.html">Motiv</a> steht. Eigene Motive kosten 80 € pro Stunde, der Mindestpreis liegt bei 80 €. Bei größeren Motiven machen wir vorab einen Festpreis aus, sobald ich weiß, wie lange ich ungefähr brauche. So gibt es keine Überraschung.</p></details>
   <details class="faq"><summary>Warum muss ich eine Anzahlung leisten?</summary><p>Die 50 € Anzahlung macht deinen Termin fest und wird komplett mit dem Endpreis verrechnet. Ohne Anzahlung steht der Termin noch nicht.</p></details>
   <details class="faq"><summary>Kann ich absagen oder verschieben?</summary><p>Klar, bis spätestens 24 Stunden vorher. Danach verfällt die Anzahlung, weil ich den Termin so kurzfristig nicht mehr vergeben kann.</p></details>
+  <details class="faq"><summary>Was, wenn ich krank werde?</summary><p>Dann bleib bitte zu Hause und kurier dich aus, krank tätowieren ist für keinen gut. Sag mir so früh wie möglich Bescheid, dann verschieben wir deinen Termin einmal kostenlos und deine Anzahlung bleibt stehen. Ein Attest brauche ich nicht, ich vertraue dir. Wer ohne Nachricht nicht kommt, verliert die Anzahlung.</p></details>
   <details class="faq"><summary>Ab welchem Alter tätowierst du?</summary><p>Nur ab 18, ohne Ausnahme. Bitte bring zum Termin deinen Ausweis mit.</p></details>
   <details class="faq"><summary>Wann hast du Termine?</summary><p>Bis Mai 2027 Montag bis Freitag ab 16:30 Uhr, Samstag und Sonntag von 9 bis 18 Uhr. Im <a href="anfrage.html">Kalender</a> siehst du, was noch frei ist, und kannst dir direkt eine Uhrzeit aussuchen.</p></details>
   <details class="faq"><summary>Kann ich meine eigene Idee mitbringen?</summary><p>Unbedingt! Beschreib sie im Anfrageformular und lade gern Bilder als Inspiration hoch. Ich zeichne daraus deinen Entwurf. Entwürfe schicke ich mit Wasserzeichen, ohne Wasserzeichen kosten sie 20 €, die beim Termin angerechnet werden.</p></details>
