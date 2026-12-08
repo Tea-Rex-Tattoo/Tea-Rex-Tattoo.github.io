@@ -243,3 +243,4 @@ a.voucher:hover,a.voucher:focus-visible{transform:rotate(0) scale(1.04)}
 .faq summary::after{content:"+";position:absolute;right:.8rem;top:50%;translate:0 -50%;width:1.6rem;height:1.6rem;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--pink2);font:1.1rem/1 system-ui,sans-serif}
 .faq[open] summary::after{content:"–";background:var(--spark)}
 .faq p{margin:0;padding:0 1rem 1rem}
+.btn.mini{min-height:40px;padding:.4rem .9rem;font-size:.85rem;margin-top:.55rem;box-shadow:3px 3px 0 var(--ink)}

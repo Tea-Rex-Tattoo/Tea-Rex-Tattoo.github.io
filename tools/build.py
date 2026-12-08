@@ -19,9 +19,9 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <meta name="theme-color" content="#ff7eb6">
-<meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio, nur nach Termin.">
+<meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{NAME}">
@@ -63,7 +63,7 @@ page("index.html","Start",f'''<section class="hero">
   <div>
     <span class="bubble">Hey du! Willkommen bei …</span>
     <h1>{NAME}</h1>
-    <p class="lead">Individuelle Körperkunst mit Augenzwinkern. Kleines privates Studio, nur nach Termin.</p>
+    <p class="lead">Individuelle Körperkunst mit Augenzwinkern. Kleines privates Studio in Mihla bei Eisenach, nur nach Termin.</p>
     <a class="btn" href="anfrage.html">Anfrage stellen</a>
   </div>
   <img class="doodle wob" src="tea-rex.webp" width="395" height="700" alt="Kleiner grüner T-Rex in einem Teebeutel mit Schild „Tea Rex“">
@@ -91,9 +91,9 @@ page("index.html","Start",f'''<section class="hero">
 </section>''')
 
 FLASH = [('depresso', 'Depresso', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('pechvogel', 'Pechvogel', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('frosch-im-glas', 'Frosch im Glas', 'ca. 10 × 10 cm<br>Black &amp; Grey 220 € · bunt 400 €'), ('panic-at-the-disco', 'Panic at the Disco', 'ca. 15 × 15 cm<br>nur Black &amp; Grey · 320 €'), ('stichling', 'Stichling', 'ca. 20 × 20 cm<br>Black &amp; Grey 420 € · bunt 720 €<br><small>bunt ggf. in zwei Sitzungen</small>')]
-flash_items = "\n".join(f'''  <figure class="card"><img src="flash/{f}.webp" alt="Flash-Motiv {t}" loading="lazy" width="600" height="600"><figcaption><strong>{t}</strong><br>{c}</figcaption></figure>''' for f,t,c in FLASH)
+flash_items = "\n".join(f'''  <figure class="card"><img src="flash/{f}.webp" alt="Flash-Motiv {t}" loading="lazy" width="600" height="600"><figcaption><strong>{t}</strong><br>{c}<br><a class="btn mini" href="anfrage.html?flash={f}#anfrage">Dieses Motiv anfragen</a></figcaption></figure>''' for f,t,c in FLASH)
 page("flash.html","Flash-Motive",f'''<h1>Flash-Motive</h1>
-<p>Fertige Entwürfe. Jedes Motiv wird nur einmal gestochen. Wenn dir eins gefällt, nenn es in deiner <a href="anfrage.html">Anfrage</a>.</p>
+<p>Fertige Entwürfe. Jedes Motiv wird nur einmal gestochen. Wenn dir eins gefällt, tipp auf „Dieses Motiv anfragen“. Das Motiv steht dann schon im Formular.</p>
 <div class="grid">
 {flash_items}
 </div>''')
@@ -184,6 +184,7 @@ page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
 <h2 id="anfrage">Deine Anfrage</h2>
 <p class="hint">Gut zu wissen: Entwürfe und Bilder schicke ich mit Wasserzeichen. Ohne Wasserzeichen kosten sie 20 € (werden beim Termin angerechnet), damit mein Motiv nicht woanders gestochen wird.</p>
 <p class="note" id="picked" hidden></p>
+<p class="note" id="flash-hinweis" hidden></p>
 <div class="note" id="gutschein-hinweis" hidden><p><strong>Du bestellst:</strong> <b></b>. Das steht schon im Feld „Wunschzeitraum“.</p>
 <p>So füllst du den Rest aus: Bei <strong>Motiv</strong> schreibst du, für wen der Gutschein ist und von wem, gern mit kurzem Gruß. Dazu, ob du <strong>bar oder per Überweisung</strong> zahlst und ob du ihn <strong>als PDF oder gedruckt</strong> möchtest. Bei Körperstelle und Größe einfach „Gutschein“ eintragen.</p>
 <p>Ich melde mich dann mit den Zahlungsdetails. Infos zu Gutscheinen: <a href="gutschein.html">Gutschein verschenken</a>.</p></div>
@@ -191,6 +192,19 @@ page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
   <iframe data-tally-src="https://tally.so/embed/X5DG2L?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1400" frameborder="0" marginheight="0" marginwidth="0" title="Anfrage Tea-Rex Tattoo"></iframe>
 </div>
 <p class="hint">Formular lädt nicht? <a href="https://tally.so/r/X5DG2L">Hier direkt öffnen</a>.</p>
+<script>
+{
+  // Flash-Anfrage: ?flash=depresso füllt das Feld Motiv vor (verstecktes Tally-Feld motiv)
+  const FL=FLASH_NAMEN,k=new URLSearchParams(location.search).get('flash');
+  if(k&&FL[k]){
+    const f=document.querySelector('iframe[data-tally-src]');
+    if(f){const [a,b]=f.dataset.tallySrc.split('&termin=');f.dataset.tallySrc=a+'&motiv='+encodeURIComponent('Flash: '+FL[k])+(b!==undefined?'&termin='+b:'');}
+    const n=document.getElementById('flash-hinweis');
+    n.textContent='Du fragst das Flash „'+FL[k]+'“ an. Das steht schon im Feld „Motiv“. Schreib gern dazu, ob Black & Grey oder bunt und wo es hin soll.';
+    n.hidden=false;
+  }
+}
+</script>
 <script>
 {
   // Gutschein-Bestellung: ?gutschein=100 oder ?gutschein=wunsch
@@ -215,7 +229,7 @@ page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
   s.onerror=()=>document.querySelectorAll('iframe[data-tally-src]').forEach(f=>f.src=f.dataset.tallySrc);
   document.body.appendChild(s);
 }
-</script>''').replace('GUTSCHEIN_BONUS', (__import__('json').dumps({'bis': BONUS_BIS[0], 'plus': BONUS_BIS[2]}) if BONUS_BIS and BONUS_BIS[3] == '€' else 'null')))
+</script>''').replace('FLASH_NAMEN', __import__('json').dumps({f: t for f,t,c in FLASH}, ensure_ascii=False)).replace('GUTSCHEIN_BONUS', (__import__('json').dumps({'bis': BONUS_BIS[0], 'plus': BONUS_BIS[2]}) if BONUS_BIS and BONUS_BIS[3] == '€' else 'null')))
 
 page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
 <h2>Preise</h2>
@@ -328,7 +342,7 @@ page("faq.html","FAQ",'''<h1>Häufige Fragen</h1>
 page("kontakt.html","Kontakt",'''<h1>Kontakt</h1>
 <p>Für Terminanfragen bitte das <a href="anfrage.html">Anfrageformular</a> nutzen.</p>
 <p>Für alles andere: <a href="mailto:kleinfranziska90@gmail.com">kleinfranziska90@gmail.com</a></p>
-<p>Das Studio ist privat, Besuche gibt es nur mit vereinbartem Termin. Mit der Terminbestätigung bekommst du alles, was du für den Weg brauchst.</p>''')
+<p>Das Studio ist in Mihla bei Eisenach. Es ist privat, Besuche gibt es nur mit vereinbartem Termin. Mit der Terminbestätigung bekommst du alles, was du für den Weg brauchst.</p>''')
 
 page("impressum.html","Impressum",'''<h1>Impressum</h1>
 <p>Angaben gemäß § 5 DDG</p>

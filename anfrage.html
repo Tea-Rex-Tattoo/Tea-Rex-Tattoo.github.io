@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <meta name="theme-color" content="#ff7eb6">
-<meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio, nur nach Termin.">
+<meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tea-Rex Tattoo">
 <meta property="og:title" content="Tea-Rex Tattoo">
@@ -128,6 +128,7 @@
 <h2 id="anfrage">Deine Anfrage</h2>
 <p class="hint">Gut zu wissen: Entwürfe und Bilder schicke ich mit Wasserzeichen. Ohne Wasserzeichen kosten sie 20 € (werden beim Termin angerechnet), damit mein Motiv nicht woanders gestochen wird.</p>
 <p class="note" id="picked" hidden></p>
+<p class="note" id="flash-hinweis" hidden></p>
 <div class="note" id="gutschein-hinweis" hidden><p><strong>Du bestellst:</strong> <b></b>. Das steht schon im Feld „Wunschzeitraum“.</p>
 <p>So füllst du den Rest aus: Bei <strong>Motiv</strong> schreibst du, für wen der Gutschein ist und von wem, gern mit kurzem Gruß. Dazu, ob du <strong>bar oder per Überweisung</strong> zahlst und ob du ihn <strong>als PDF oder gedruckt</strong> möchtest. Bei Körperstelle und Größe einfach „Gutschein“ eintragen.</p>
 <p>Ich melde mich dann mit den Zahlungsdetails. Infos zu Gutscheinen: <a href="gutschein.html">Gutschein verschenken</a>.</p></div>
@@ -135,6 +136,19 @@
   <iframe data-tally-src="https://tally.so/embed/X5DG2L?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1400" frameborder="0" marginheight="0" marginwidth="0" title="Anfrage Tea-Rex Tattoo"></iframe>
 </div>
 <p class="hint">Formular lädt nicht? <a href="https://tally.so/r/X5DG2L">Hier direkt öffnen</a>.</p>
+<script>
+{
+  // Flash-Anfrage: ?flash=depresso füllt das Feld Motiv vor (verstecktes Tally-Feld motiv)
+  const FL={"depresso": "Depresso", "pechvogel": "Pechvogel", "frosch-im-glas": "Frosch im Glas", "panic-at-the-disco": "Panic at the Disco", "stichling": "Stichling"},k=new URLSearchParams(location.search).get('flash');
+  if(k&&FL[k]){
+    const f=document.querySelector('iframe[data-tally-src]');
+    if(f){const [a,b]=f.dataset.tallySrc.split('&termin=');f.dataset.tallySrc=a+'&motiv='+encodeURIComponent('Flash: '+FL[k])+(b!==undefined?'&termin='+b:'');}
+    const n=document.getElementById('flash-hinweis');
+    n.textContent='Du fragst das Flash „'+FL[k]+'“ an. Das steht schon im Feld „Motiv“. Schreib gern dazu, ob Black & Grey oder bunt und wo es hin soll.';
+    n.hidden=false;
+  }
+}
+</script>
 <script>
 {
   // Gutschein-Bestellung: ?gutschein=100 oder ?gutschein=wunsch
