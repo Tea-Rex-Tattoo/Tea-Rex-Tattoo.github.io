@@ -7,7 +7,7 @@ NAME = "Tea-Rex Tattoo"
 BASE = "https://tea-rex-tattoo.github.io/"  # endgültige Adresse, für die Linkvorschau nötig
 # Gutscheine: Start-Bonus. BONUS_BIS = None schaltet den Bonus ab.
 BONUS_BIS = ("2027-01-31", "31. Januar 2027", 10, "€")  # (Datum, Text, Höhe, "%" oder "€")
-NAV = [("index.html","Start"),("flash.html","Flash"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("gutschein.html","Gutschein"),("nachsorge.html","Nachsorge"),("faq.html","FAQ"),("kontakt.html","Kontakt")]
+NAV = [("index.html","Start"),("flash.html","Flash"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("gutschein.html","Gutschein"),("faq.html","FAQ"),("kontakt.html","Kontakt")]
 def page(fn, title, body):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html = f'''<!DOCTYPE html>
@@ -19,7 +19,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -101,7 +101,7 @@ page("flash.html","Flash-Motive",f'''<h1>Flash-Motive</h1>
 page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
 <p>Erzähl mir kurz, was du dir vorstellst. Ich melde mich in der Regel innerhalb von 2 Tagen.</p>
 <p class="note">Bitte schick hier <strong>keine Gesundheitsangaben</strong> (Allergien, Medikamente, Erkrankungen). Das besprechen wir persönlich vor dem Termin.</p>
-<p class="note"><strong>Termine bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr und am Wochenende.</p>
+<p class="note"><strong>Termine bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr, Sa und So von 9 bis 18 Uhr.</p>
 <section class="cal" aria-labelledby="cal-h">
   <h2 id="cal-h">Wunschtermin aussuchen</h2>
   <div class="cal-head">
@@ -226,7 +226,7 @@ page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
   <li>Anzahlung: 50 €, wird mit dem Endpreis verrechnet</li>
 </ul>
 <h2>Termine</h2>
-<p class="note"><strong>Bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr und am Wochenende.</p>
+<p class="note"><strong>Bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr, Sa und So von 9 bis 18 Uhr.</p>
 <h2>Ablauf</h2>
 <ol class="steps">
   <li><strong>Anfrage</strong> über das Formular.</li>
@@ -307,13 +307,14 @@ page("nachsorge.html","Nachsorge",'''<h1>Nachsorge</h1>
 
 page("faq.html","FAQ",'''<h1>Häufige Fragen</h1>
 <p>Die Fragen, die mir am meisten gestellt werden. Deine ist nicht dabei? <a href="kontakt.html">Frag einfach.</a></p>
+<p class="note">Frisch gestochen? Alles zur Pflege steht Schritt für Schritt auf der Seite <a href="nachsorge.html"><strong>Nachsorge</strong></a>.</p>
 <div class="faqs">
   <details class="faq"><summary>Tut das weh?</summary><p>Ein bisschen, ja. Die meisten beschreiben es als Kratzen oder Brennen, gut auszuhalten. Stellen mit dünner Haut nah am Knochen (Rippen, Fuß, Handgelenk) piksen mehr als Oberarm oder Wade. Wir machen Pausen, wann immer du eine brauchst.</p></details>
   <details class="faq"><summary>Was kostet ein Tattoo?</summary><p>Flash-Motive haben einen Festpreis, der direkt beim <a href="flash.html">Motiv</a> steht. Eigene Motive kosten 80 € pro Stunde, der Mindestpreis liegt bei 80 €. Bei größeren Motiven machen wir vorab einen Festpreis aus, sobald ich weiß, wie lange ich ungefähr brauche. So gibt es keine Überraschung.</p></details>
   <details class="faq"><summary>Warum muss ich eine Anzahlung leisten?</summary><p>Die 50 € Anzahlung macht deinen Termin fest und wird komplett mit dem Endpreis verrechnet. Ohne Anzahlung steht der Termin noch nicht.</p></details>
   <details class="faq"><summary>Kann ich absagen oder verschieben?</summary><p>Klar, bis spätestens 24 Stunden vorher. Danach verfällt die Anzahlung, weil ich den Termin so kurzfristig nicht mehr vergeben kann.</p></details>
   <details class="faq"><summary>Ab welchem Alter tätowierst du?</summary><p>Nur ab 18, ohne Ausnahme. Bitte bring zum Termin deinen Ausweis mit.</p></details>
-  <details class="faq"><summary>Wann hast du Termine?</summary><p>Bis Mai 2027 Montag bis Freitag ab 16:30 Uhr und am Wochenende von 9 bis 18 Uhr. Im <a href="anfrage.html">Kalender</a> siehst du, was noch frei ist, und kannst dir direkt eine Uhrzeit aussuchen.</p></details>
+  <details class="faq"><summary>Wann hast du Termine?</summary><p>Bis Mai 2027 Montag bis Freitag ab 16:30 Uhr, Samstag und Sonntag von 9 bis 18 Uhr. Im <a href="anfrage.html">Kalender</a> siehst du, was noch frei ist, und kannst dir direkt eine Uhrzeit aussuchen.</p></details>
   <details class="faq"><summary>Kann ich meine eigene Idee mitbringen?</summary><p>Unbedingt! Beschreib sie im Anfrageformular und lade gern Bilder als Inspiration hoch. Ich zeichne daraus deinen Entwurf. Entwürfe schicke ich mit Wasserzeichen, ohne Wasserzeichen kosten sie 20 €, die beim Termin angerechnet werden.</p></details>
   <details class="faq"><summary>Bekommt noch jemand mein Flash-Motiv?</summary><p>Nein. Jedes Flash-Motiv wird nur ein einziges Mal gestochen. Wenn es weg ist, ist es weg.</p></details>
   <details class="faq"><summary>Wie bereite ich mich vor?</summary><p>Ausgeschlafen kommen, vorher gut essen, genug trinken und am Tag davor keinen Alkohol. Die Stelle sollte keinen Sonnenbrand haben. Gesundheitliches wie Allergien oder Medikamente besprechen wir persönlich vor dem Termin.</p></details>
