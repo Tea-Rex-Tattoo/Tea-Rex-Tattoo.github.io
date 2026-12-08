@@ -213,18 +213,18 @@ main > h1:first-child::after{content:"";display:inline-block;width:.9em;height:.
 .foot-doodle{display:flex;align-items:center;justify-content:center;gap:.4rem}
 .fd{width:30px;height:30px}
 main h1{hyphens:auto;overflow-wrap:break-word}@media(max-width:46rem){main h1{font-size:clamp(1.7rem,8vw,2.4rem)}}
-/* Gutscheine */
-.vouchers{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:1.2rem 0}
-@media(min-width:640px){.vouchers{grid-template-columns:repeat(4,1fr)}}
-.voucher{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:84px;background:var(--pink);border:2.5px solid var(--ink);border-radius:14px 20px 12px 18px;box-shadow:4px 4px 0 var(--ink);font:1.6rem "Cherry Bomb One","Sniglet",sans-serif;text-align:center;line-height:1.05;padding:.4rem}
-.voucher:nth-child(even){transform:rotate(1.2deg);background:#ffe066}
-.voucher:nth-child(odd){transform:rotate(-1deg)}
-.voucher::before,.voucher::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--paper);border:2.5px solid var(--ink)}
-.voucher::before{left:-10px;clip-path:inset(0 0 0 50%)}
-.voucher::after{right:-10px;clip-path:inset(0 50% 0 0)}
-.voucher.wish{font-size:1.15rem;background:#a6e8cf}
-.voucher small{display:block;font:400 .85rem "Sniglet",sans-serif;margin-top:.2rem}
-.voucher small.bonus{font-size:.85rem;white-space:nowrap;max-width:78%;background:#fff7fa;border:1.5px solid var(--ink);border-radius:8px;padding:0 .4rem;margin-top:.3rem}
-.voucher{min-height:96px}
-a.voucher{text-decoration:none;color:var(--ink);cursor:pointer;transition:transform .12s}
-a.voucher:hover,a.voucher:focus-visible{transform:rotate(0) scale(1.04)}
+/* Haltung */
+.haltung-intro{font-size:1.1rem;font-weight:800}
+.haltung-list{list-style:none;padding:0;display:grid;gap:.7rem;margin:1rem 0}
+.haltung-list li{position:relative;background:#fff;border:2px solid var(--ink);padding:.7rem .9rem .7rem 2.6rem;border-radius:14px 20px 12px 18px;box-shadow:3px 3px 0 var(--pink2)}
+.haltung-list li:nth-child(odd){transform:rotate(-.5deg)}.haltung-list li:nth-child(even){transform:rotate(.5deg)}
+.haltung-list li::before{content:"";position:absolute;left:.75rem;top:.85rem;width:1.2rem;height:1.2rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 60'%3E%3Cpath d='M32 54C20 45 6 35 7 20 8 10 17 5 25 8c4 1.5 6 5 7 8 1.5-4 4-7.5 8.5-8.6C49 5.6 58 11 57 22 55.5 36 43 45 32 54Z' fill='%23ff7eb6' stroke='%233b1534' stroke-width='5'/%3E%3C/svg%3E") center/contain no-repeat}
+.haltung-outro{font-style:italic;color:var(--muted)}
+/* FAQ */
+.faqs{display:grid;gap:.7rem;margin:1.2rem 0 1.6rem}
+.faq{background:#fff;border:2px solid var(--ink);border-radius:14px 20px 12px 18px;box-shadow:3px 3px 0 var(--ink)}
+.faq summary{cursor:pointer;list-style:none;padding:.8rem 2.6rem .8rem 1rem;font-weight:800;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.8rem;top:50%;translate:0 -50%;width:1.6rem;height:1.6rem;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--pink2);font:1.1rem/1 system-ui,sans-serif}
+.faq[open] summary::after{content:"–";background:var(--spark)}
+.faq p{margin:0;padding:0 1rem 1rem}
