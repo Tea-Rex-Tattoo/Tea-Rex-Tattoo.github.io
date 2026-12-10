@@ -7,7 +7,7 @@ NAME = "Tea-Rex Tattoo"
 BASE = "https://tea-rex-tattoo.github.io/"  # endgültige Adresse, für die Linkvorschau nötig
 # Gutscheine: Start-Bonus. BONUS_BIS = None schaltet den Bonus ab.
 BONUS_BIS = ("2027-01-31", "31. Januar 2027", 10, "€")  # (Datum, Text, Höhe, "%" oder "€")
-NAV = [("index.html","Start"),("flash.html","Flash"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("gutschein.html","Gutschein"),("faq.html","FAQ"),("kontakt.html","Kontakt")]
+NAV = [("index.html","Start"),("flash.html","Flash"),("gestochen.html","Gestochen"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("gutschein.html","Gutschein"),("faq.html","FAQ"),("kontakt.html","Kontakt")]
 def page(fn, title, body):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html = f'''<!DOCTYPE html>
@@ -19,7 +19,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -352,6 +352,28 @@ page("nachsorge.html","Nachsorge",'''<h1>Nachsorge</h1>
 <p>Ich empfehle die <strong>Pegasus Tattoo Creme</strong> oder die <strong>Hustle Butter</strong>. Welche dir besser gefällt, ist Geschmackssache.</p>
 <p>Fragen? <a href="kontakt.html">Schreib mir.</a></p>''')
 
+
+# Galerie gestochener Tattoos: Bild nach gestochen/ legen und hier eintragen (Datei, Text). Nur mit Foto-Freigabe der Kundschaft!
+GESTOCHEN = []
+if GESTOCHEN:
+    _gal = '<div class="grid">' + "\n".join(f'<figure class="card"><img src="gestochen/{f}" alt="Gestochenes Tattoo: {t}" loading="lazy"><figcaption>{t}</figcaption></figure>' for f,t in GESTOCHEN) + '</div>'
+else:
+    _gal = """<div class="baustelle">
+  <div class="bs-board">
+    <div class="bs-stripes" aria-hidden="true"></div>
+    <div class="bs-dino" aria-hidden="true"><svg class="bs-helm" viewBox="0 0 100 60"><path d="M10 48C10 22 28 8 50 8s40 14 40 40Z" fill="#ffd21f" stroke="#3b1534" stroke-width="4" stroke-linejoin="round"/><path d="M50 8v40M34 12c-4 10-5 22-5 36M66 12c4 10 5 22 5 36" fill="none" stroke="#3b1534" stroke-width="3"/><rect x="2" y="46" width="96" height="10" rx="5" fill="#ffd21f" stroke="#3b1534" stroke-width="4"/></svg><img src="logo-dino.webp" alt="" width="160" height="151"></div>
+    <p class="bs-title">Baustelle!</p>
+    <p class="bs-text">Hier wird gerade fleißig gebaut. Bald siehst du hier Tattoos, die schon unter der Haut sind.</p>
+    <p class="bs-small">Ich frag erst nach, ob ich die Fotos zeigen darf. Gut Ding will Weile haben. 🦖☕</p>
+    <div class="bs-stripes" aria-hidden="true"></div>
+  </div>
+  <svg class="bs-cone c1" viewBox="0 0 50 60" aria-hidden="true"><path d="M25 4 40 50H10Z" fill="#ff7eb6" stroke="#3b1534" stroke-width="3" stroke-linejoin="round"/><path d="M19 22h12M15 36h20" stroke="#fff" stroke-width="5"/><rect x="3" y="50" width="44" height="7" rx="3" fill="#ff7eb6" stroke="#3b1534" stroke-width="3"/></svg>
+  <svg class="bs-cone c2" viewBox="0 0 50 60" aria-hidden="true"><path d="M25 4 40 50H10Z" fill="#ff7eb6" stroke="#3b1534" stroke-width="3" stroke-linejoin="round"/><path d="M19 22h12M15 36h20" stroke="#fff" stroke-width="5"/><rect x="3" y="50" width="44" height="7" rx="3" fill="#ff7eb6" stroke="#3b1534" stroke-width="3"/></svg>
+</div>"""
+page("gestochen.html","Gestochen",f'''<h1>Schon unter der Haut</h1>
+<p>Motive, die ich schon gestochen habe und die jetzt mit ihren Menschen durch die Welt laufen.</p>
+{_gal}
+<p>Lust auf dein eigenes? <a href="flash.html">Flash-Motive ansehen</a> oder <a href="anfrage.html">Anfrage stellen</a>.</p>''')
 
 page("faq.html","FAQ",'''<h1>Häufige Fragen</h1>
 <p>Die Fragen, die mir am meisten gestellt werden. Deine ist nicht dabei? <a href="kontakt.html">Frag einfach.</a></p>
