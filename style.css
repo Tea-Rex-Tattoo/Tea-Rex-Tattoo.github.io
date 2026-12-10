@@ -307,3 +307,5 @@ section.deko{position:relative}
 .bs-cone{position:absolute;width:44px;bottom:-4px}
 .bs-cone.c1{left:-18px;transform:rotate(-8deg)}.bs-cone.c2{right:-14px;width:36px;transform:rotate(10deg)}
 @media(prefers-reduced-motion:no-preference){.bs-helm{animation:beat 2.6s ease-in-out infinite}}
+.bs-helm{width:62px;left:52px;top:-16px;transform:rotate(14deg)}
+.bs-helm{top:-21px}
