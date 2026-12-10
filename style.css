@@ -244,3 +244,7 @@ a.voucher:hover,a.voucher:focus-visible{transform:rotate(0) scale(1.04)}
 .faq[open] summary::after{content:"–";background:var(--spark)}
 .faq p{margin:0;padding:0 1rem 1rem}
 .btn.mini{min-height:40px;padding:.4rem .9rem;font-size:.85rem;margin-top:.55rem;box-shadow:3px 3px 0 var(--ink)}
+.day.zu,.dot.zu{background:#ffe1ec;border-color:#f6b6cc;color:#b5838f}
+button.day.zu{color:#b5838f;cursor:pointer}
+button.day.zu:hover,button.day.zu:focus-visible{background:#ffd0e0}
+.dot.zu{margin-left:.6rem}
