@@ -139,7 +139,7 @@
 <script>
 {
   // Flash-Anfrage: ?flash=depresso füllt das Feld Motiv vor (verstecktes Tally-Feld motiv)
-  const FL={"depresso": "Depresso", "pechvogel": "Pechvogel", "frosch-im-glas": "Frosch im Glas", "panic-at-the-disco": "Panic at the Disco", "ritterkaetzchen": "Ritterkätzchen", "stichling": "Stichling"},k=new URLSearchParams(location.search).get('flash');
+  const FL={"depresso": "Depresso", "pechvogel": "Pechvogel", "frosch-im-glas": "Frosch im Glas", "panic-at-the-disco": "Panic at the Disco", "ritterkaetzchen": "Ritterkätzchen", "montagmorgen": "Montagmorgen", "stichling": "Stichling"},k=new URLSearchParams(location.search).get('flash');
   if(k&&FL[k]){
     const f=document.querySelector('iframe[data-tally-src]');
     if(f){const [a,b]=f.dataset.tallySrc.split('&termin=');f.dataset.tallySrc=a+'&motiv='+encodeURIComponent('Flash: '+FL[k])+(b!==undefined?'&termin='+b:'');}
