@@ -19,7 +19,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=16">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -50,13 +50,13 @@ def page(fn, title, body):
 <script>
 {{
   // Füll-Sticker an den Rändern, gleichmäßig über die ganze Seitenhöhe (nur breite Bildschirme)
-  const st=document.querySelector('.stage'),SY=['star','candy','cloud','egg','heart','flower','sparkle','paw','cup'];
+  const st=document.querySelector('.stage'),SY=['star','candy','cloud','egg','heart','flower','sparkle','paw','cup'],DK=['skull','boltheart','studstar','brain','rock'];
   function fill(){{
     st.querySelectorAll('.st.fl').forEach(e=>e.remove());
     if(innerWidth<736)return;
-    const H=st.offsetHeight,from=600,to=H-240,step=230;
+    const ix=document.querySelector('.hero')!==null,H=st.offsetHeight,from=ix?300:600,to=H-240,step=ix?150:230;
     for(let y=from,i=0;y<to;y+=step,i++){{
-      const sym=SY[i%SY.length],left=i%2===0,r=((i*37)%30)-15,w=sym==='sparkle'?30:sym==='cloud'?84:54;
+      const sym=(ix&&i%3===1)?DK[(i/3|0)%DK.length]:SY[i%SY.length],left=i%2===0,r=((i*37)%30)-15,w=sym==='sparkle'?30:sym==='cloud'?84:54;
       st.insertAdjacentHTML('beforeend','<svg class="st fl" aria-hidden="true" focusable="false" style="width:'+w+'px;height:'+w+'px;top:'+(y+((i*53)%90))+'px;'+(left?'left:-'+(w*0.62|0):'right:-'+(w*0.62|0))+'px;transform:rotate('+r+'deg)"><use href="#d-'+sym+'"/></svg>');
     }}
   }}
@@ -77,7 +77,7 @@ def page(fn, title, body):
     html = _re.sub(r"mailto:[\w.+-]+@[\w.-]+|[\w.+-]+@[\w-]+\.[a-z]{2,}", enc, html)
     open(os.path.join(OUT, fn), "w").write(html)
 
-page("index.html","Start",f'''<section class="hero">
+page("index.html","Start",f'''<section class="hero"><svg class="hk hk1" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg><svg class="hk hk2" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="hk hk3" aria-hidden="true" focusable="false"><use href="#d-candy"/></svg><svg class="hk hk4" aria-hidden="true" focusable="false"><use href="#d-star"/></svg><svg class="hk hk5" aria-hidden="true" focusable="false"><use href="#d-cloud"/></svg><svg class="hk hk6" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="hk hk7" aria-hidden="true" focusable="false"><use href="#d-flower"/></svg><svg class="hk hk8" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg><svg class="hk hk9" aria-hidden="true" focusable="false"><use href="#d-egg"/></svg><svg class="hk hk10" aria-hidden="true" focusable="false"><use href="#d-skull"/></svg><svg class="hk hk11" aria-hidden="true" focusable="false"><use href="#d-boltheart"/></svg><svg class="hk hk12" aria-hidden="true" focusable="false"><use href="#d-rock"/></svg><svg class="hk hk13" aria-hidden="true" focusable="false"><use href="#d-brain"/></svg>
   <div>
     <span class="bubble">Hey du! Willkommen bei …</span>
     <h1>{NAME}</h1>
@@ -90,20 +90,22 @@ page("index.html","Start",f'''<section class="hero">
   <h2>Warum Tea-Rex?</h2>
   <p class="haltung-intro">Weil ich einen Ort wollte, an dem du dich wohlfühlst, lange bevor die Nadel summt.</p>
   <ul class="haltung-list">
-    <li>Hier darfst du alles fragen. Auch zum dritten Mal.</li>
-    <li>Dein Körper ist genau richtig, so wie er ist. Bewertet wird hier höchstens die Linie, nie du.</li>
-    <li>Du musst nicht tough, tätowiert oder szenig sein. Ein T-Rex im Teebeutel ist das ja auch nicht.</li>
-    <li>Vertrauen geht vor Show. Ich sag dir lieber ehrlich, was geht, als dir was vorzumachen.</li>
-    <li>Ich nehm mir Zeit. Lieber eine Tasse Tee mehr als eine Linie zu schnell.</li>
+    <li><svg class="lk lk1" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg>Hier darfst du alles fragen. Auch zum dritten Mal.</li>
+    <li><svg class="lk lk2" aria-hidden="true" focusable="false"><use href="#d-star"/></svg>Dein Körper ist genau richtig, so wie er ist. Bewertet wird hier höchstens die Linie, nie du.</li>
+    <li><svg class="lk lk3" aria-hidden="true" focusable="false"><use href="#d-skull"/></svg>Du musst nicht tough, tätowiert oder szenig sein. Ein T-Rex im Teebeutel ist das ja auch nicht.</li>
+    <li><svg class="lk lk4" aria-hidden="true" focusable="false"><use href="#d-flower"/></svg>Vertrauen geht vor Show. Ich sag dir lieber ehrlich, was geht, als dir was vorzumachen.</li>
+    <li><svg class="lk lk5" aria-hidden="true" focusable="false"><use href="#d-boltheart"/></svg>Ich nehm mir Zeit. Lieber eine Tasse Tee mehr als eine Linie zu schnell.</li>
   </ul>
   <p class="haltung-outro">Und wenn du zu mir kommst, dann weil es sich richtig anfühlt. Nicht weil es irgendwo am lautesten war. 💚</p>
   <p><a href="faq.html">Noch Fragen? Hier sind die häufigsten.</a></p>
 </section>
-<section class="deko"><svg class="dk dk3" aria-hidden="true" focusable="false"><use href="#d-star"/></svg><svg class="dk dk4" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="dk dk5" aria-hidden="true" focusable="false"><use href="#d-egg"/></svg>
-  <h2>Gerade frei</h2>
-  <p>Fertige Motive, die auf eine Haut warten: <a href="flash.html">zu den Flash-Motiven</a>.</p>
+<div class="kitschline" aria-hidden="true"><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-skull"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-candy"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-boltheart"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-flower"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg></div>
+<section class="deko"><svg class="dk dk3" aria-hidden="true" focusable="false"><use href="#d-star"/></svg><svg class="dk dk4" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="dk dk5" aria-hidden="true" focusable="false"><use href="#d-skull"/></svg>
+  <h2>Flash: noch zu haben</h2>
+  <p>Fertige Motive, die schon gezeichnet sind und nur noch auf die passende Haut warten. Jedes wird nur einmal gestochen, und alles, was auf der Flash-Seite steht, ist noch frei: <a href="flash.html">zu den Flash-Motiven</a>.</p>
 </section>
-<section class="deko"><svg class="dk dk6" aria-hidden="true" focusable="false"><use href="#d-candy"/></svg><svg class="dk dk7" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg><svg class="dk dk8" aria-hidden="true" focusable="false"><use href="#d-flower"/></svg>
+<div class="kitschline" aria-hidden="true"><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-studstar"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-candy"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-brain"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-flower"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="kl" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg></div>
+<section class="deko"><svg class="dk dk6" aria-hidden="true" focusable="false"><use href="#d-candy"/></svg><svg class="dk dk7" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg><svg class="dk dk8" aria-hidden="true" focusable="false"><use href="#d-rock"/></svg>
   <h2>Was zum Verschenken?</h2>
   <p>Ein Tattoo-Gutschein in Wunschhöhe, hübsch verpackt als PDF oder gedruckt: <a href="gutschein.html">Gutschein verschenken</a>.</p>
 </section>''')
