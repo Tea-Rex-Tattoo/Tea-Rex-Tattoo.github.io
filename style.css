@@ -309,3 +309,8 @@ section.deko{position:relative}
 @media(prefers-reduced-motion:no-preference){.bs-helm{animation:beat 2.6s ease-in-out infinite}}
 .bs-helm{width:62px;left:52px;top:-16px;transform:rotate(14deg)}
 .bs-helm{top:-21px}
+.hyg-card{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:18px 14px 20px 12px;box-shadow:4px 4px 0 var(--mint);padding:.9rem 1.1rem;margin:1.2rem 0 1rem}
+.hyg-card p{margin:.3rem 0}
+.hyg-title{font:400 1.1rem "Cherry Bomb One","Sniglet",system-ui,sans-serif}
+.hyg-st{position:absolute;width:26px;height:26px;right:14px;top:-14px;overflow:visible}
+.hyg-st2{position:absolute;width:30px;height:28px;left:-14px;bottom:-12px;transform:rotate(-14deg);overflow:visible}

@@ -19,7 +19,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -96,6 +96,10 @@ page("index.html","Start",f'''<section class="hero"><svg class="hk hk1" aria-hid
     <li><svg class="lk lk4" aria-hidden="true" focusable="false"><use href="#d-flower"/></svg>Vertrauen geht vor Show. Ich sag dir lieber ehrlich, was geht, als dir was vorzumachen.</li>
     <li><svg class="lk lk5" aria-hidden="true" focusable="false"><use href="#d-boltheart"/></svg>Ich nehm mir Zeit. Lieber eine Tasse Tee mehr als eine Linie zu schnell.</li>
   </ul>
+  <div class="hyg-card"><svg class="hyg-st" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="hyg-st2" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg>
+    <p class="hyg-title">Und ganz ohne Augenzwinkern: Hygiene</p>
+    <p>Da bin ich pingelig. Nadeln, Handschuhe, Farbkappen und Folien sind Einwegmaterial und werden für jede Person frisch geöffnet. Die Nadeln kommen steril verpackt und werden nach dem Stechen direkt entsorgt. Liege, Arbeitsfläche und Geräte werden vor und nach jedem Termin desinfiziert, Maschine und Kabel stecken während der Sitzung in Schutzfolie. Deine Haut wird vor dem Stechen gründlich desinfiziert, und ich arbeite nach einem schriftlichen Hygieneplan.</p>
+  </div>
   <p class="haltung-outro">Und wenn du zu mir kommst, dann weil es sich richtig anfühlt. Nicht weil es irgendwo am lautesten war. 💚</p>
   <p><a href="faq.html">Noch Fragen? Hier sind die häufigsten.</a></p>
 </section>
@@ -269,7 +273,7 @@ page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
   <li>Mindestpreis: 80 €</li>
   <li>Flash-Motive: Festpreis, steht beim Motiv</li>
   <li>Eigene Motive: 80 € pro Stunde. Bei größeren Motiven gern Festpreis nach Absprache.</li>
-  <li>Anzahlung: 50 €, wird mit dem Endpreis verrechnet</li>
+  <li>Anzahlung: 50 €, wird mit dem Endpreis verrechnet. Wie du die Anzahlung zahlst, schreib ich dir mit der Terminbestätigung.</li>
 </ul>
 <h2>Termine</h2>
 <p class="note"><strong>Bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr, Sa und So von 9 bis 18 Uhr.</p>
@@ -287,7 +291,6 @@ page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
   <li>Krank? Sag so früh wie möglich Bescheid, dann verschieben wir einmal kostenlos und die Anzahlung bleibt stehen. Wer ohne Nachricht nicht kommt, verliert sie.</li>
   <li>Entwürfe und Bilder schicke ich dir mit Wasserzeichen. Ohne Wasserzeichen bekommst du sie für 20 €, die beim Termin angerechnet werden. So bleibt mein Motiv da, wo es hingehört: bei mir und dann auf dir. 😉</li>
   <li>Ausgeschlafen, gegessen, kein Alkohol.</li>
-  <li>Hygiene: sterile Einwegnadeln, frisches Einwegmaterial für jede Person, alles wird vor und nach jedem Termin desinfiziert. Mehr dazu in den <a href="faq.html">FAQ</a>.</li>
 </ul>''')
 
 bonus_box = ""; tickets = ""
@@ -385,7 +388,6 @@ page("faq.html","FAQ",'''<h1>Häufige Fragen</h1>
   <details class="faq"><summary>Warum muss ich eine Anzahlung leisten?</summary><p>Die 50 € Anzahlung macht deinen Termin fest und wird komplett mit dem Endpreis verrechnet. Ohne Anzahlung steht der Termin noch nicht.</p></details>
   <details class="faq"><summary>Kann ich absagen oder verschieben?</summary><p>Klar, bis spätestens 24 Stunden vorher. Danach verfällt die Anzahlung, weil ich den Termin so kurzfristig nicht mehr vergeben kann.</p></details>
   <details class="faq"><summary>Was, wenn ich krank werde?</summary><p>Dann bleib bitte zu Hause und kurier dich aus, krank tätowieren ist für keinen gut. Sag mir so früh wie möglich Bescheid, dann verschieben wir deinen Termin einmal kostenlos und deine Anzahlung bleibt stehen. Ein Attest brauche ich nicht, ich vertraue dir. Wer ohne Nachricht nicht kommt, verliert die Anzahlung.</p></details>
-  <details class="faq"><summary>Wie sieht's mit Hygiene aus?</summary><p>Da gibt's kein Augenzwinkern, da bin ich pingelig. Nadeln, Handschuhe, Farbkappen und Folien sind Einwegmaterial und werden für jede Person frisch geöffnet. Die Nadeln kommen steril verpackt und werden nach dem Stechen direkt entsorgt. Liege, Arbeitsfläche und Geräte werden vor und nach jedem Termin desinfiziert, Maschine und Kabel stecken während der Sitzung in Schutzfolie. Deine Haut wird vor dem Stechen gründlich desinfiziert, und ich arbeite nach einem schriftlichen Hygieneplan.</p></details>
   <details class="faq"><summary>Ab welchem Alter tätowierst du?</summary><p>Nur ab 18, ohne Ausnahme. Bitte bring zum Termin deinen Ausweis mit.</p></details>
   <details class="faq"><summary>Wann hast du Termine?</summary><p>Bis Mai 2027 Montag bis Freitag ab 16:30 Uhr, Samstag und Sonntag von 9 bis 18 Uhr. Im <a href="anfrage.html">Kalender</a> siehst du, was noch frei ist, und kannst dir direkt eine Uhrzeit aussuchen.</p></details>
   <details class="faq"><summary>Kann ich meine eigene Idee mitbringen?</summary><p>Unbedingt! Beschreib sie im Anfrageformular und lade gern Bilder als Inspiration hoch. Ich zeichne daraus deinen Entwurf. Entwürfe schicke ich mit Wasserzeichen, ohne Wasserzeichen kosten sie 20 €, die beim Termin angerechnet werden.</p></details>
