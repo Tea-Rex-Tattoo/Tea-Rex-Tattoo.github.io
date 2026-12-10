@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -51,6 +51,23 @@
 <p>Besuche nur mit vereinbartem Termin.</p>
 </main>
 </div>
+<script>
+{
+  // Füll-Sticker an den Rändern, gleichmäßig über die ganze Seitenhöhe (nur breite Bildschirme)
+  const st=document.querySelector('.stage'),SY=['star','candy','cloud','egg','heart','flower','sparkle','paw','cup'];
+  function fill(){
+    st.querySelectorAll('.st.fl').forEach(e=>e.remove());
+    if(innerWidth<736)return;
+    const H=st.offsetHeight,from=640,to=H-260,step=260;
+    for(let y=from,i=0;y<to;y+=step,i++){
+      const sym=SY[i%SY.length],left=i%2===0,r=((i*37)%30)-15,w=sym==='sparkle'?30:sym==='cloud'?84:54;
+      st.insertAdjacentHTML('beforeend','<svg class="st fl" aria-hidden="true" focusable="false" style="width:'+w+'px;height:'+w+'px;top:'+(y+((i*53)%90))+'px;'+(left?'left:-'+(w*0.62|0):'right:-'+(w*0.62|0))+'px;transform:rotate('+r+'deg)"><use href="#d-'+sym+'"/></svg>');
+    }
+  }
+  let t;const go=()=>{clearTimeout(t);t=setTimeout(fill,150)};
+  addEventListener('load',go);addEventListener('resize',go);fill();
+}
+</script>
 <footer>
   <p class="foot-doodle"><svg class="fd" aria-hidden="true"><use href="#d-cup"/></svg> Tea-Rex Tattoo · gestochen mit Liebe und viel Tee</p>
   <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
