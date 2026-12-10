@@ -371,7 +371,7 @@ else:
   <svg class="bs-cone c2" viewBox="0 0 50 60" aria-hidden="true"><path d="M25 4 40 50H10Z" fill="#ff7eb6" stroke="#3b1534" stroke-width="3" stroke-linejoin="round"/><path d="M19 22h12M15 36h20" stroke="#fff" stroke-width="5"/><rect x="3" y="50" width="44" height="7" rx="3" fill="#ff7eb6" stroke="#3b1534" stroke-width="3"/></svg>
 </div>"""
 page("gestochen.html","Gestochen",f'''<h1>Schon unter der Haut</h1>
-<p>Motive, die ich schon gestochen habe und die jetzt mit ihren Menschen durch die Welt laufen.</p>
+<p>Beweisfotos: Die haben's überlebt, und die Tattoos auch.</p>
 {_gal}
 <p>Lust auf dein eigenes? <a href="flash.html">Flash-Motive ansehen</a> oder <a href="anfrage.html">Anfrage stellen</a>.</p>''')
 
