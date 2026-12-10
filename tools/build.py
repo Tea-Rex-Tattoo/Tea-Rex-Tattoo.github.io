@@ -19,7 +19,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -91,6 +91,14 @@ page("index.html","Start",f'''<section class="hero">
 </section>''')
 
 FLASH = [('teekaetzchen', 'Teekätzchen', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('kuschelkaktus', 'Kuschelkaktus', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('teegeist', 'Teegeist', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('schlafmuetze', 'Schlafmütze', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('miesepeter', 'Miesepeter', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('depresso', 'Depresso', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('pechvogel', 'Pechvogel', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('frosch-im-glas', 'Frosch im Glas', 'ca. 10 × 10 cm<br>Black &amp; Grey 220 € · bunt 400 €'), ('vollgas', 'Vollgas', 'ca. 10 × 10 cm<br>Black &amp; Grey 220 € · bunt 400 €'), ('panic-at-the-disco', 'Panic at the Disco', 'ca. 15 × 15 cm<br>nur Black &amp; Grey · 320 €'), ('ritterkaetzchen', 'Ritterkätzchen', 'ca. 15 × 15 cm<br>Black &amp; Grey 320 € · bunt 560 €'), ('montagmorgen', 'Montagmorgen', 'ca. 15 × 15 cm<br>Black &amp; Grey 320 € · bunt 560 €'), ('stichling', 'Stichling', 'ca. 20 × 20 cm<br>Black &amp; Grey 420 € · bunt 720 €<br><small>bunt ggf. in zwei Sitzungen</small>')]
+# Geschlossene Tage im Website-Kalender (unabhängig vom Google-Kalender). Einfach Zeilen ergänzen.
+SPERRTAGE = {
+  "2026-12-24": "Sorry, hier ist Weihnachten 🎄",
+  "2026-12-25": "Sorry, hier ist Weihnachten 🎄",
+  "2026-12-26": "Sorry, hier ist Weihnachten 🎄",
+  "2026-12-31": "Sorry, hier ist Silvester 🎆",
+  "2027-01-01": "Neujahr, frohes Neues! 🍀",
+}
 flash_items = "\n".join(f'''  <figure class="card"><img src="flash/{f}.webp" alt="Flash-Motiv {t}" loading="lazy" width="600" height="600"><figcaption><strong>{t}</strong><br>{c}<br><a class="btn mini" href="anfrage.html?flash={f}#anfrage">Dieses Motiv anfragen</a></figcaption></figure>''' for f,t,c in FLASH)
 page("flash.html","Flash-Motive",f'''<h1>Flash-Motive</h1>
 <p>Fertige Entwürfe. Jedes Motiv wird nur einmal gestochen. Wenn dir eins gefällt, tipp auf „Dieses Motiv anfragen“. Das Motiv steht dann schon im Formular.</p>
@@ -114,7 +122,7 @@ page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
     <p class="slots-title" id="slots-title"></p>
     <div class="slot-list" id="slot-list"></div>
   </div>
-  <p class="cal-legend"><span class="dot busy"></span> ausgebucht <span class="dot part"></span> teilweise belegt <span class="dot free"></span> frei. Tipp auf einen Tag, dann such dir eine Uhrzeit aus. Das ist eine Anfrage, fest ist der Termin erst, wenn ich ihn bestätige.</p>
+  <p class="cal-legend"><span class="dot busy"></span> ausgebucht <span class="dot part"></span> teilweise belegt <span class="dot free"></span> frei <span class="dot zu"></span> geschlossen. Tipp auf einen Tag, dann such dir eine Uhrzeit aus. Das ist eine Anfrage, fest ist der Termin erst, wenn ich ihn bestätige.</p>
 </section>
 <script>
 {
@@ -129,6 +137,7 @@ page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
   let view=new Date(today.getFullYear(),today.getMonth(),1),busy={},picked=null;
   const p2=n=>String(n).padStart(2,'0');
   const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+  const ZU=SPERRTAGE_JSON;
   const slotsFor=d=>(d.getDay()%6===0?WOCHENENDE:WERKTAG);
   function taken(d,t){
     const b=busy[key(d)];if(!b)return false;if(b==='ganz')return true;
@@ -137,6 +146,7 @@ page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
   }
   function state(d){
     if(d<today)return 'past';
+    if(ZU[key(d)])return 'zu';
     const sl=slotsFor(d),free=sl.filter(t=>!taken(d,t)&&!(+d===+today&&t<=p2(now.getHours())+':'+p2(now.getMinutes())));
     if(!free.length)return 'busy';
     return free.length<sl.length?'part':'free';
@@ -148,6 +158,7 @@ page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
     const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
     for(let d=1;d<=days;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d),c=state(dt),k=key(dt);
       const sel=picked===k?' sel':'';
+      if(c==='zu'){h+='<button type="button" class="day zu'+sel+'" data-k="'+k+'" aria-label="'+d+'. '+names[dt.getMonth()]+', geschlossen">'+d+'</button>';continue;}
       h+=(c==='free'||c==='part')
         ?'<button type="button" class="day '+c+sel+'" data-k="'+k+'" aria-label="'+d+'. '+names[dt.getMonth()]+(c==='part'?', teilweise belegt':', frei')+'">'+d+'</button>'
         :'<span class="day '+c+'"'+(c==='busy'?' title="ausgebucht"':'')+'>'+d+'</span>';}
@@ -157,6 +168,7 @@ page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
   function showDay(k){
     picked=k;draw();
     const [y,m,dd]=k.split('-').map(Number),d=new Date(y,m-1,dd);
+    if(ZU[k]){stitle.textContent=wds[d.getDay()]+', '+dd+'. '+names[m-1]+': '+ZU[k];slist.innerHTML='';box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
     stitle.textContent=wds[d.getDay()]+', '+dd+'. '+names[m-1]+': Uhrzeit wählen';
     slist.innerHTML=slotsFor(d).map(t=>taken(d,t)||(+d===+today&&t<=p2(now.getHours())+':'+p2(now.getMinutes()))
       ?'<span class="slot off" title="belegt">'+t+'</span>'
@@ -229,7 +241,7 @@ page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
   s.onerror=()=>document.querySelectorAll('iframe[data-tally-src]').forEach(f=>f.src=f.dataset.tallySrc);
   document.body.appendChild(s);
 }
-</script>''').replace('FLASH_NAMEN', __import__('json').dumps({f: t for f,t,c in FLASH}, ensure_ascii=False)).replace('GUTSCHEIN_BONUS', (__import__('json').dumps({'bis': BONUS_BIS[0], 'plus': BONUS_BIS[2]}) if BONUS_BIS and BONUS_BIS[3] == '€' else 'null')))
+</script>''').replace('SPERRTAGE_JSON', __import__('json').dumps(SPERRTAGE, ensure_ascii=False)).replace('FLASH_NAMEN', __import__('json').dumps({f: t for f,t,c in FLASH}, ensure_ascii=False)).replace('GUTSCHEIN_BONUS', (__import__('json').dumps({'bis': BONUS_BIS[0], 'plus': BONUS_BIS[2]}) if BONUS_BIS and BONUS_BIS[3] == '€' else 'null')))
 
 page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
 <h2>Preise</h2>

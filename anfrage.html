@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -58,7 +58,7 @@
     <p class="slots-title" id="slots-title"></p>
     <div class="slot-list" id="slot-list"></div>
   </div>
-  <p class="cal-legend"><span class="dot busy"></span> ausgebucht <span class="dot part"></span> teilweise belegt <span class="dot free"></span> frei. Tipp auf einen Tag, dann such dir eine Uhrzeit aus. Das ist eine Anfrage, fest ist der Termin erst, wenn ich ihn bestätige.</p>
+  <p class="cal-legend"><span class="dot busy"></span> ausgebucht <span class="dot part"></span> teilweise belegt <span class="dot free"></span> frei <span class="dot zu"></span> geschlossen. Tipp auf einen Tag, dann such dir eine Uhrzeit aus. Das ist eine Anfrage, fest ist der Termin erst, wenn ich ihn bestätige.</p>
 </section>
 <script>
 {
@@ -73,6 +73,7 @@
   let view=new Date(today.getFullYear(),today.getMonth(),1),busy={},picked=null;
   const p2=n=>String(n).padStart(2,'0');
   const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+  const ZU={"2026-12-24": "Sorry, hier ist Weihnachten 🎄", "2026-12-25": "Sorry, hier ist Weihnachten 🎄", "2026-12-26": "Sorry, hier ist Weihnachten 🎄", "2026-12-31": "Sorry, hier ist Silvester 🎆", "2027-01-01": "Neujahr, frohes Neues! 🍀"};
   const slotsFor=d=>(d.getDay()%6===0?WOCHENENDE:WERKTAG);
   function taken(d,t){
     const b=busy[key(d)];if(!b)return false;if(b==='ganz')return true;
@@ -81,6 +82,7 @@
   }
   function state(d){
     if(d<today)return 'past';
+    if(ZU[key(d)])return 'zu';
     const sl=slotsFor(d),free=sl.filter(t=>!taken(d,t)&&!(+d===+today&&t<=p2(now.getHours())+':'+p2(now.getMinutes())));
     if(!free.length)return 'busy';
     return free.length<sl.length?'part':'free';
@@ -92,6 +94,7 @@
     const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
     for(let d=1;d<=days;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d),c=state(dt),k=key(dt);
       const sel=picked===k?' sel':'';
+      if(c==='zu'){h+='<button type="button" class="day zu'+sel+'" data-k="'+k+'" aria-label="'+d+'. '+names[dt.getMonth()]+', geschlossen">'+d+'</button>';continue;}
       h+=(c==='free'||c==='part')
         ?'<button type="button" class="day '+c+sel+'" data-k="'+k+'" aria-label="'+d+'. '+names[dt.getMonth()]+(c==='part'?', teilweise belegt':', frei')+'">'+d+'</button>'
         :'<span class="day '+c+'"'+(c==='busy'?' title="ausgebucht"':'')+'>'+d+'</span>';}
@@ -101,6 +104,7 @@
   function showDay(k){
     picked=k;draw();
     const [y,m,dd]=k.split('-').map(Number),d=new Date(y,m-1,dd);
+    if(ZU[k]){stitle.textContent=wds[d.getDay()]+', '+dd+'. '+names[m-1]+': '+ZU[k];slist.innerHTML='';box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
     stitle.textContent=wds[d.getDay()]+', '+dd+'. '+names[m-1]+': Uhrzeit wählen';
     slist.innerHTML=slotsFor(d).map(t=>taken(d,t)||(+d===+today&&t<=p2(now.getHours())+':'+p2(now.getMinutes()))
       ?'<span class="slot off" title="belegt">'+t+'</span>'
