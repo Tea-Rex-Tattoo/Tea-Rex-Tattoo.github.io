@@ -248,3 +248,16 @@ a.voucher:hover,a.voucher:focus-visible{transform:rotate(0) scale(1.04)}
 button.day.zu{color:#b5838f;cursor:pointer}
 button.day.zu:hover,button.day.zu:focus-visible{background:#ffd0e0}
 .dot.zu{margin-left:.6rem}
+/* kleine Kritzel in Startseiten-Abschnitten */
+section.deko{position:relative}
+.dk{position:absolute;pointer-events:none;overflow:visible;filter:drop-shadow(2px 2px 0 rgba(59,21,52,.18))}
+.dk1{width:58px;height:58px;right:4px;top:-8px;transform:rotate(8deg)}
+.dk2{width:22px;height:22px;right:70px;top:-6px}
+.dk3{width:44px;height:44px;right:10px;top:-4px;transform:rotate(-10deg)}
+.dk4{width:20px;height:20px;right:62px;top:22px}
+.dk5{width:30px;height:36px;right:100px;top:-8px;transform:rotate(14deg)}
+.dk6{width:54px;height:32px;right:8px;top:0;transform:rotate(-14deg)}
+.dk7{width:28px;height:26px;right:72px;top:-10px;transform:rotate(10deg)}
+.dk8{width:32px;height:32px;right:112px;top:6px}
+@media(max-width:46rem){.dk1{width:42px;height:42px;top:-4px}.dk5,.dk8{display:none}.dk3{width:34px;height:34px}.dk6{width:42px;height:26px}.dk2{right:52px}.dk4{right:48px}.dk7{right:56px}}
+@media(prefers-reduced-motion:no-preference){.dk2,.dk4{animation:twinkle 3.2s ease-in-out infinite}.dk7{animation:beat 2.4s ease-in-out infinite}}

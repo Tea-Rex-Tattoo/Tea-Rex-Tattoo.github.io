@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -51,7 +51,7 @@
   </div>
   <img class="doodle wob" src="tea-rex.webp" width="395" height="700" alt="Kleiner grüner T-Rex in einem Teebeutel mit Schild „Tea Rex“">
 </section>
-<section class="haltung">
+<section class="haltung deko"><svg class="dk dk1" aria-hidden="true" focusable="false"><use href="#d-cup"/></svg><svg class="dk dk2" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg>
   <h2>Warum Tea-Rex?</h2>
   <p class="haltung-intro">Weil ich einen Ort wollte, an dem du dich wohlfühlst, lange bevor die Nadel summt.</p>
   <ul class="haltung-list">
@@ -64,11 +64,11 @@
   <p class="haltung-outro">Und wenn du zu mir kommst, dann weil es sich richtig anfühlt. Nicht weil es irgendwo am lautesten war. 💚</p>
   <p><a href="faq.html">Noch Fragen? Hier sind die häufigsten.</a></p>
 </section>
-<section>
+<section class="deko"><svg class="dk dk3" aria-hidden="true" focusable="false"><use href="#d-star"/></svg><svg class="dk dk4" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="dk dk5" aria-hidden="true" focusable="false"><use href="#d-egg"/></svg>
   <h2>Gerade frei</h2>
   <p>Fertige Motive, die auf eine Haut warten: <a href="flash.html">zu den Flash-Motiven</a>.</p>
 </section>
-<section>
+<section class="deko"><svg class="dk dk6" aria-hidden="true" focusable="false"><use href="#d-candy"/></svg><svg class="dk dk7" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg><svg class="dk dk8" aria-hidden="true" focusable="false"><use href="#d-flower"/></svg>
   <h2>Was zum Verschenken?</h2>
   <p>Ein Tattoo-Gutschein in Wunschhöhe, hübsch verpackt als PDF oder gedruckt: <a href="gutschein.html">Gutschein verschenken</a>.</p>
 </section>
@@ -81,7 +81,7 @@
   function fill(){
     st.querySelectorAll('.st.fl').forEach(e=>e.remove());
     if(innerWidth<736)return;
-    const H=st.offsetHeight,from=640,to=H-260,step=260;
+    const H=st.offsetHeight,from=600,to=H-240,step=230;
     for(let y=from,i=0;y<to;y+=step,i++){
       const sym=SY[i%SY.length],left=i%2===0,r=((i*37)%30)-15,w=sym==='sparkle'?30:sym==='cloud'?84:54;
       st.insertAdjacentHTML('beforeend','<svg class="st fl" aria-hidden="true" focusable="false" style="width:'+w+'px;height:'+w+'px;top:'+(y+((i*53)%90))+'px;'+(left?'left:-'+(w*0.62|0):'right:-'+(w*0.62|0))+'px;transform:rotate('+r+'deg)"><use href="#d-'+sym+'"/></svg>');
@@ -89,6 +89,7 @@
   }
   let t;const go=()=>{clearTimeout(t);t=setTimeout(fill,150)};
   addEventListener('load',go);addEventListener('resize',go);fill();
+  if(window.ResizeObserver){let h=st.offsetHeight;new ResizeObserver(()=>{if(Math.abs(st.offsetHeight-h)>60){h=st.offsetHeight;go()}}).observe(st)}
 }
 </script>
 <footer>
