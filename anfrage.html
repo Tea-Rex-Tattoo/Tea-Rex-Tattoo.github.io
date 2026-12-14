@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -148,7 +148,7 @@
 <script>
 {
   // Flash-Anfrage: ?flash=depresso füllt das Feld Motiv vor (verstecktes Tally-Feld motiv)
-  const FL={"teekaetzchen": "Teekätzchen", "kuschelkaktus": "Kuschelkaktus", "teegeist": "Teegeist", "schlafmuetze": "Schlafmütze", "miesepeter": "Miesepeter", "depresso": "Depresso", "pechvogel": "Pechvogel", "frosch-im-glas": "Frosch im Glas", "vollgas": "Vollgas", "augenblick": "Augenblick", "panic-at-the-disco": "Panic at the Disco", "ritterkaetzchen": "Ritterkätzchen", "montagmorgen": "Montagmorgen", "stichling": "Stichling", "durchhalten": "Durchhalten", "daemonenstunde": "Dämonenstunde", "rueckgrat": "Rückgrat", "der-ausreisser": "Der Ausreißer"},k=new URLSearchParams(location.search).get('flash');
+  const FL={"teekaetzchen": "Teekätzchen", "kuschelkaktus": "Kuschelkaktus", "teegeist": "Teegeist", "schlafmuetze": "Schlafmütze", "miesepeter": "Miesepeter", "depresso": "Depresso", "pechvogel": "Pechvogel", "frosch-im-glas": "Frosch im Glas", "vollgas": "Vollgas", "augenblick": "Augenblick", "panic-at-the-disco": "Panic at the Disco", "ritterkaetzchen": "Ritterkätzchen", "montagmorgen": "Montagmorgen", "stichling": "Stichling", "durchhalten": "Durchhalten", "daemonenstunde": "Dämonenstunde", "rueckgrat": "Rückgrat", "fleckenlos": "Fleckenlos", "der-ausreisser": "Der Ausreißer"},k=new URLSearchParams(location.search).get('flash');
   if(k&&FL[k]){
     const f=document.querySelector('iframe[data-tally-src]');
     if(f){const [a,b]=f.dataset.tallySrc.split('&termin=');f.dataset.tallySrc=a+'&motiv='+encodeURIComponent('Flash: '+FL[k])+(b!==undefined?'&termin='+b:'');}
