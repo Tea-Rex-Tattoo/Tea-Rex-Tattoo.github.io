@@ -19,7 +19,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -131,11 +131,17 @@ GRUPPEN = [
   ("dunkel", "🖤 Dunkle Seite", "Für die Tage, an denen Tee nicht reicht. Fast.", ["daemonenstunde","durchhalten","rueckgrat","herzstueck"]),
 ]
 EINZELGAENGER = ["der-ausreisser"]
+# Reservierte Flash (Anzahlung da, noch kein Termin): Slug eintragen, z. B. {"augenblick"}. Bekommen Stempel „Reserviert“, Anfrage-Knopf verschwindet.
+RESERVIERT = set()
 _FL = {f: (t, c) for f, t, c in FLASH}
 _alle = sum((g[3] for g in GRUPPEN), []) + EINZELGAENGER
 assert sorted(_alle) == sorted(_FL), "Jedes Flash muss genau in einer Gruppe stehen"
+assert not (RESERVIERT - set(_FL)), "Unbekanntes Flash in RESERVIERT"
+PFOTE = '<svg viewBox="0 0 120 130" class="pfote"><g fill="#c8102e" stroke="#c8102e" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><path d="M60 96 L60 32 M58 96 L20 60 M62 96 L100 60" fill="none" stroke-width="20"/><path d="M38 92 Q60 80 82 92 Q80 124 60 124 Q40 124 38 92Z" stroke-width="2"/><path d="M52 25 L60 6 L68 25Z M10 60 L2 44 L20 49Z M110 60 L118 44 L100 49Z" stroke-width="3"/></g><g fill="#fff" opacity=".45"><circle cx="60" cy="62" r="4"/><circle cx="40" cy="78" r="3.5"/><circle cx="80" cy="78" r="3.5"/></g></svg>'
 def flash_card(f):
     t, c = _FL[f]
+    if f in RESERVIERT:
+        return f'''  <figure class="card reserviert"><span class="stempel" aria-hidden="true">{PFOTE}<b>Reserviert</b></span><img src="flash/{f}.webp" alt="Flash-Motiv {t} (reserviert)" loading="lazy" width="600" height="600"><figcaption><strong>{t}</strong><br>{c}<br><em>Schon reserviert. Wer zu spät kommt …</em></figcaption></figure>'''
     return f'''  <figure class="card"><img src="flash/{f}.webp" alt="Flash-Motiv {t}" loading="lazy" width="600" height="600"><figcaption><strong>{t}</strong><br>{c}<br><a class="btn mini" href="anfrage.html?flash={f}#anfrage">Dieses Motiv anfragen</a></figcaption></figure>'''
 flash_chips = '<button type="button" class="chip" data-g="alle" aria-pressed="true">Alle</button>' + "".join(f'<button type="button" class="chip" data-g="{g}" aria-pressed="false">{n}</button>' for g, n, _, _ in GRUPPEN)
 flash_groups = "\n".join(f'''<section class="fgroup" data-g="{g}"><h2>{n}</h2>
@@ -305,6 +311,12 @@ page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
   <li>Eigene Motive: 80 € pro Stunde. Bei größeren Motiven gern Festpreis nach Absprache.</li>
   <li>Anzahlung: 50 €, wird mit dem Endpreis verrechnet. Wie du die Anzahlung zahlst, schreib ich dir mit der Terminbestätigung.</li>
 </ul>
+<h2>Flash-Motiv sichern</h2>
+<p>Verliebt in ein Flash, aber noch keinen Termin im Kopf? Mit den 50 € Anzahlung gehört es dir, auch ohne Datum. Auf der Website bekommt es dann den Stempel „Reserviert“, damit niemand mehr sehnsüchtig davor steht.</p>
+<ul class="list">
+  <li>Innerhalb von 3 Monaten machen wir einen Termin aus.</li>
+  <li>Kommt das Leben dazwischen und es wird bis dahin nichts, ist das Motiv wieder frei. Deine 50 € sind aber nicht weg: Sie werden zu Guthaben für ein anderes Tattoo und gelten wie ein <a href="gutschein.html">Gutschein</a>.</li>
+</ul>
 <h2>Termine</h2>
 <p class="note"><strong>Bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr, Sa und So von 9 bis 18 Uhr.</p>
 <h2>Ablauf</h2>
@@ -422,6 +434,7 @@ page("faq.html","FAQ",'''<h1>Häufige Fragen</h1>
   <details class="faq"><summary>Wann hast du Termine?</summary><p>Bis Mai 2027 Montag bis Freitag ab 16:30 Uhr, Samstag und Sonntag von 9 bis 18 Uhr. Im <a href="anfrage.html">Kalender</a> siehst du, was noch frei ist, und kannst dir direkt eine Uhrzeit aussuchen.</p></details>
   <details class="faq"><summary>Kann ich meine eigene Idee mitbringen?</summary><p>Unbedingt! Beschreib sie im Anfrageformular und lade gern Bilder als Inspiration hoch. Ich zeichne daraus deinen Entwurf. Entwürfe schicke ich mit Wasserzeichen, ohne Wasserzeichen kosten sie 20 €, die beim Termin angerechnet werden.</p></details>
   <details class="faq"><summary>Bekommt noch jemand mein Flash-Motiv?</summary><p>Nein. Jedes Flash-Motiv wird nur ein einziges Mal gestochen. Wenn es weg ist, ist es weg.</p></details>
+  <details class="faq"><summary>Kann ich mir ein Flash sichern, ohne schon einen Termin zu haben?</summary><p>Ja. Mit den 50 € Anzahlung ist das Motiv deins und bekommt auf der Website den Stempel „Reserviert“. Innerhalb von 3 Monaten machen wir dann einen Termin aus. Klappt das nicht, wird das Motiv wieder frei, aber deine 50 € verfallen nicht: Sie werden zu Guthaben für ein anderes Tattoo und gelten wie ein <a href="gutschein.html">Gutschein</a>. Mehr dazu unter <a href="preise.html">Preise &amp; Ablauf</a>.</p></details>
   <details class="faq"><summary>Darf ich jemanden mitbringen?</summary><p>Klar! Eine Begleitung zum Händchenhalten oder Quatschen ist herzlich willkommen.</p></details>
   <details class="faq"><summary>Wie bereite ich mich vor?</summary><p>Ausgeschlafen kommen, vorher gut essen, genug trinken und am Tag davor keinen Alkohol. Die Stelle sollte keinen Sonnenbrand haben. Gesundheitliches wie Allergien oder Medikamente besprechen wir persönlich vor dem Termin.</p></details>
   <details class="faq"><summary>Wie pflege ich mein Tattoo danach?</summary><p>Du bekommst von mir eine Second Skin drauf, alles Weitere steht Schritt für Schritt auf der Seite <a href="nachsorge.html">Nachsorge</a>. Und wenn beim Heilen was komisch aussieht: schreib mir einfach.</p></details>
