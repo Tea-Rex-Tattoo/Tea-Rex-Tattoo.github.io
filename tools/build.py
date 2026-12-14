@@ -19,7 +19,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -114,7 +114,7 @@ page("index.html","Start",f'''<section class="hero"><svg class="hk hk1" aria-hid
   <p>Ein Tattoo-Gutschein in Wunschhöhe, hübsch verpackt als PDF oder gedruckt: <a href="gutschein.html">Gutschein verschenken</a>.</p>
 </section>''')
 
-FLASH = [('teekaetzchen', 'Teekätzchen', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('kuschelkaktus', 'Kuschelkaktus', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('teegeist', 'Teegeist', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('schlafmuetze', 'Schlafmütze', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('miesepeter', 'Miesepeter', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('depresso', 'Depresso', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('pechvogel', 'Pechvogel', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('frosch-im-glas', 'Frosch im Glas', 'ca. 10 × 10 cm<br>Black &amp; Grey 220 € · bunt 400 €'), ('vollgas', 'Vollgas', 'ca. 10 × 10 cm<br>Black &amp; Grey 220 € · bunt 400 €'), ('panic-at-the-disco', 'Panic at the Disco', 'ca. 15 × 15 cm<br>nur Black &amp; Grey · 320 €'), ('ritterkaetzchen', 'Ritterkätzchen', 'ca. 15 × 15 cm<br>Black &amp; Grey 320 € · bunt 560 €'), ('montagmorgen', 'Montagmorgen', 'ca. 15 × 15 cm<br>Black &amp; Grey 320 € · bunt 560 €'), ('stichling', 'Stichling', 'ca. 20 × 20 cm<br>Black &amp; Grey 420 € · bunt 720 €<br><small>bunt ggf. in zwei Sitzungen</small>'), ('durchhalten', 'Durchhalten', '<small>Semikolon statt Punkt</small><br>ca. 15 × 25 cm<br>nur Black &amp; Grey · 480 €'), ('daemonenstunde', 'Dämonenstunde', '<small>Tee hilft. Meistens.</small><br>ca. 15 × 25 cm<br>nur Black &amp; Grey · 480 €'), ('der-ausreisser', 'Der Ausreißer', '<small>hat sich irgendwie ins Studio verlaufen</small><br>ca. 15 × 25 cm<br>nur Black &amp; Grey · 480 €')]
+FLASH = [('teekaetzchen', 'Teekätzchen', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('kuschelkaktus', 'Kuschelkaktus', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('teegeist', 'Teegeist', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('schlafmuetze', 'Schlafmütze', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('miesepeter', 'Miesepeter', 'ca. 5 × 5 cm<br>Black &amp; Grey 80 € · bunt 150 €'), ('depresso', 'Depresso', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('pechvogel', 'Pechvogel', 'ca. 8 cm<br>Black &amp; Grey 120 € · bunt 240 €'), ('frosch-im-glas', 'Frosch im Glas', 'ca. 10 × 10 cm<br>Black &amp; Grey 220 € · bunt 400 €'), ('vollgas', 'Vollgas', 'ca. 10 × 10 cm<br>Black &amp; Grey 220 € · bunt 400 €'), ('panic-at-the-disco', 'Panic at the Disco', 'ca. 15 × 15 cm<br>nur Black &amp; Grey · 320 €'), ('ritterkaetzchen', 'Ritterkätzchen', 'ca. 15 × 15 cm<br>Black &amp; Grey 320 € · bunt 560 €'), ('montagmorgen', 'Montagmorgen', 'ca. 15 × 15 cm<br>Black &amp; Grey 320 € · bunt 560 €'), ('stichling', 'Stichling', 'ca. 20 × 20 cm<br>Black &amp; Grey 420 € · bunt 720 €<br><small>bunt ggf. in zwei Sitzungen</small>'), ('durchhalten', 'Durchhalten', '<small>Semikolon statt Punkt</small><br>ca. 15 × 25 cm<br>nur Black &amp; Grey · 480 €'), ('daemonenstunde', 'Dämonenstunde', '<small>Tee hilft. Meistens.</small><br>ca. 18 × 20 cm<br>nur Black &amp; Grey · 480 €'), ('der-ausreisser', 'Der Ausreißer', '<small>hat sich irgendwie ins Studio verlaufen</small><br>ca. 15 × 25 cm<br>nur Black &amp; Grey · 480 €')]
 # Geschlossene Tage im Website-Kalender (unabhängig vom Google-Kalender). Einfach Zeilen ergänzen.
 SPERRTAGE = {
   "2026-12-24": "Sorry, hier ist Weihnachten 🎄",
@@ -123,12 +123,40 @@ SPERRTAGE = {
   "2026-12-31": "Sorry, hier ist Silvester 🎆",
   "2027-01-01": "Neujahr, frohes Neues! 🍀",
 }
-flash_items = "\n".join(f'''  <figure class="card"><img src="flash/{f}.webp" alt="Flash-Motiv {t}" loading="lazy" width="600" height="600"><figcaption><strong>{t}</strong><br>{c}<br><a class="btn mini" href="anfrage.html?flash={f}#anfrage">Dieses Motiv anfragen</a></figcaption></figure>''' for f,t,c in FLASH)
+# Flash-Gruppen (Reihenfolge innerhalb einer Gruppe = nach Größe). Der Ausreißer läuft immer ganz unten mit.
+GRUPPEN = [
+  ("suess", "Zuckersüß", ["teekaetzchen","kuschelkaktus","teegeist","schlafmuetze","miesepeter","vollgas","ritterkaetzchen"]),
+  ("macke", "Mit Macke", ["depresso","pechvogel","frosch-im-glas","panic-at-the-disco","montagmorgen","stichling"]),
+  ("dunkel", "Dunkle Seite", ["daemonenstunde","durchhalten"]),
+]
+EINZELGAENGER = ["der-ausreisser"]
+_FL = {f: (t, c) for f, t, c in FLASH}
+_alle = sum((g[2] for g in GRUPPEN), []) + EINZELGAENGER
+assert sorted(_alle) == sorted(_FL), "Jedes Flash muss genau in einer Gruppe stehen"
+def flash_card(f):
+    t, c = _FL[f]
+    return f'''  <figure class="card"><img src="flash/{f}.webp" alt="Flash-Motiv {t}" loading="lazy" width="600" height="600"><figcaption><strong>{t}</strong><br>{c}<br><a class="btn mini" href="anfrage.html?flash={f}#anfrage">Dieses Motiv anfragen</a></figcaption></figure>'''
+flash_chips = '<button type="button" class="chip" data-g="alle" aria-pressed="true">Alle</button>' + "".join(f'<button type="button" class="chip" data-g="{g}" aria-pressed="false">{n}</button>' for g, n, _ in GRUPPEN)
+flash_groups = "\n".join(f'''<section class="fgroup" data-g="{g}"><h2>{n}</h2>
+<div class="grid">
+{chr(10).join(flash_card(f) for f in fs)}
+</div></section>''' for g, n, fs in GRUPPEN)
+flash_einzel = f'''<section class="fgroup" data-g="einzel"><h2>Einzelgänger</h2>
+<div class="grid">
+{chr(10).join(flash_card(f) for f in EINZELGAENGER)}
+</div></section>'''
 page("flash.html","Flash-Motive",f'''<h1>Flash-Motive</h1>
 <p>Fertige Entwürfe. Jedes Motiv wird nur einmal gestochen. Wenn dir eins gefällt, tipp auf „Dieses Motiv anfragen“. Das Motiv steht dann schon im Formular.</p>
-<div class="grid">
-{flash_items}
-</div>''')
+<div class="chips" role="group" aria-label="Flash nach Art filtern">{flash_chips}</div>
+{flash_groups}
+{flash_einzel}
+<script>
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{{
+  const g=b.dataset.g;
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  document.querySelectorAll('.fgroup').forEach(s=>{{s.hidden=!(g==='alle'||s.dataset.g===g||s.dataset.g==='einzel');}});
+}}));
+</script>''')
 
 page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
 <p>Erzähl mir kurz, was du dir vorstellst. Ich melde mich in der Regel innerhalb von 2 Tagen.</p>
