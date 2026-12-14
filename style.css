@@ -323,3 +323,4 @@ section.deko{position:relative}
 .chip[aria-pressed="true"]{background:var(--pink);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .fgroup{margin-top:1.6rem}
 .fgroup h2{margin:0 0 .7rem}
+.fsub{margin:-.3rem 0 .9rem;font-style:italic}

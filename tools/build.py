@@ -19,7 +19,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -125,22 +125,23 @@ SPERRTAGE = {
 }
 # Flash-Gruppen (Reihenfolge innerhalb einer Gruppe = nach Größe). Der Ausreißer läuft immer ganz unten mit.
 GRUPPEN = [
-  ("suess", "Zuckersüß", ["teekaetzchen","kuschelkaktus","teegeist","schlafmuetze","miesepeter","vollgas","ritterkaetzchen"]),
-  ("macke", "Mit Macke", ["depresso","pechvogel","frosch-im-glas","panic-at-the-disco","montagmorgen","stichling"]),
-  ("dunkel", "Dunkle Seite", ["daemonenstunde","durchhalten"]),
+  ("suess", "🍬 Zuckersüß", "Karies-Gefahr. Aber nur für die Seele.", ["teekaetzchen","kuschelkaktus","teegeist","schlafmuetze","miesepeter","vollgas","ritterkaetzchen"]),
+  ("macke", "🌀 Mit Macke", "Alles ganz normal hier. Fast.", ["depresso","pechvogel","frosch-im-glas","panic-at-the-disco","montagmorgen","stichling"]),
+  ("dunkel", "🖤 Dunkle Seite", "Für die Tage, an denen Tee nicht reicht. Fast.", ["daemonenstunde","durchhalten"]),
 ]
 EINZELGAENGER = ["der-ausreisser"]
 _FL = {f: (t, c) for f, t, c in FLASH}
-_alle = sum((g[2] for g in GRUPPEN), []) + EINZELGAENGER
+_alle = sum((g[3] for g in GRUPPEN), []) + EINZELGAENGER
 assert sorted(_alle) == sorted(_FL), "Jedes Flash muss genau in einer Gruppe stehen"
 def flash_card(f):
     t, c = _FL[f]
     return f'''  <figure class="card"><img src="flash/{f}.webp" alt="Flash-Motiv {t}" loading="lazy" width="600" height="600"><figcaption><strong>{t}</strong><br>{c}<br><a class="btn mini" href="anfrage.html?flash={f}#anfrage">Dieses Motiv anfragen</a></figcaption></figure>'''
-flash_chips = '<button type="button" class="chip" data-g="alle" aria-pressed="true">Alle</button>' + "".join(f'<button type="button" class="chip" data-g="{g}" aria-pressed="false">{n}</button>' for g, n, _ in GRUPPEN)
+flash_chips = '<button type="button" class="chip" data-g="alle" aria-pressed="true">Alle</button>' + "".join(f'<button type="button" class="chip" data-g="{g}" aria-pressed="false">{n}</button>' for g, n, _, _ in GRUPPEN)
 flash_groups = "\n".join(f'''<section class="fgroup" data-g="{g}"><h2>{n}</h2>
+<p class="fsub">{sub}</p>
 <div class="grid">
 {chr(10).join(flash_card(f) for f in fs)}
-</div></section>''' for g, n, fs in GRUPPEN)
+</div></section>''' for g, n, sub, fs in GRUPPEN)
 flash_einzel = f'''<section class="fgroup" data-g="einzel"><h2>Einzelgänger</h2>
 <div class="grid">
 {chr(10).join(flash_card(f) for f in EINZELGAENGER)}
