@@ -132,7 +132,7 @@ GRUPPEN = [
 ]
 EINZELGAENGER = ["der-ausreisser"]
 # Reservierte Flash (Anzahlung da, noch kein Termin): Slug eintragen, z. B. {"augenblick"}. Bekommen Stempel „Reserviert“, Anfrage-Knopf verschwindet.
-RESERVIERT = set()
+RESERVIERT = {"der-ausreisser"}
 _FL = {f: (t, c) for f, t, c in FLASH}
 _alle = sum((g[3] for g in GRUPPEN), []) + EINZELGAENGER
 assert sorted(_alle) == sorted(_FL), "Jedes Flash muss genau in einer Gruppe stehen"
