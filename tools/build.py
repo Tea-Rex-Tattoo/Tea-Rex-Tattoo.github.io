@@ -19,7 +19,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -137,7 +137,7 @@ _FL = {f: (t, c) for f, t, c in FLASH}
 _alle = sum((g[3] for g in GRUPPEN), []) + EINZELGAENGER
 assert sorted(_alle) == sorted(_FL), "Jedes Flash muss genau in einer Gruppe stehen"
 assert not (RESERVIERT - set(_FL)), "Unbekanntes Flash in RESERVIERT"
-PFOTE = '<svg viewBox="0 0 120 130" class="pfote"><g fill="#c8102e" stroke="#c8102e" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><path d="M60 96 L60 32 M58 96 L20 60 M62 96 L100 60" fill="none" stroke-width="20"/><path d="M38 92 Q60 80 82 92 Q80 124 60 124 Q40 124 38 92Z" stroke-width="2"/><path d="M52 25 L60 6 L68 25Z M10 60 L2 44 L20 49Z M110 60 L118 44 L100 49Z" stroke-width="3"/></g><g fill="#fff" opacity=".45"><circle cx="60" cy="62" r="4"/><circle cx="40" cy="78" r="3.5"/><circle cx="80" cy="78" r="3.5"/></g></svg>'
+PFOTE = '<img class="pfote" src="pfote.webp" alt="" width="320" height="320">'
 def flash_card(f):
     t, c = _FL[f]
     if f in RESERVIERT:
