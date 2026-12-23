@@ -330,3 +330,9 @@ section.deko{position:relative}
 .stempel{position:absolute;z-index:2;top:36%;left:50%;width:58%;transform:translate(-50%,-50%) rotate(-12deg);display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .stempel .pfote{width:70%;height:auto;aspect-ratio:auto;background:none;border-radius:0;opacity:1}
 .stempel b{margin-top:-.9rem;padding:.1rem .7rem;border:3px solid #d1126b;border-radius:8px;background:rgba(255,255,255,.88);color:#d1126b;font:400 1.25rem "Cherry Bomb One","Sniglet",system-ui,sans-serif;font-synthesis:none;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;transform:rotate(4deg)}
+/* Slogan auf der Startseite */
+.slogan{font-family:"Cherry Bomb One","Sniglet",system-ui,sans-serif;font-size:clamp(1.2rem,6.3vw,1.7rem);line-height:1.2;color:var(--ink);margin:0 0 .8rem}
+.slogan span{display:block;text-wrap:balance}
+.hero .lead{font-size:1.02rem}
+.foot-doodle .fs{display:inline-block}
+@media(max-width:39.99rem){.hk7{bottom:3%}}
