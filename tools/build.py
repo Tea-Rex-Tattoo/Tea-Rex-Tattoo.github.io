@@ -19,7 +19,7 @@ def page(fn, title, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cherry-bomb-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 <meta name="theme-color" content="#ff7eb6">
 <meta name="description" content="Individuelle Körperkunst mit Augenzwinkern. Kleines privates Tattoo-Studio in Mihla bei Eisenach, nur nach Termin.">
 <meta property="og:type" content="website">
@@ -66,7 +66,7 @@ def page(fn, title, body):
 }}
 </script>
 <footer>
-  <p class="foot-doodle"><svg class="fd" aria-hidden="true"><use href="#d-cup"/></svg> {NAME} · gestochen mit Liebe und viel Tee</p>
+  <p class="foot-doodle"><svg class="fd" aria-hidden="true"><use href="#d-cup"/></svg> <span>{NAME} · <span class="fs">Erst ein Tässchen. Dann ein bisschen Autsch.</span></span></p>
   <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
 </body>
@@ -81,6 +81,7 @@ page("index.html","Start",f'''<section class="hero"><svg class="hk hk1" aria-hid
   <div>
     <span class="bubble">Hey du! Willkommen bei …</span>
     <h1>{NAME}</h1>
+    <p class="slogan"><span>Erst ein Tässchen.</span> <span>Dann ein bisschen Autsch.</span></p>
     <p class="lead">Individuelle Körperkunst mit Augenzwinkern. Kleines privates Studio in Mihla bei Eisenach, nur nach Termin.</p>
     <a class="btn" href="anfrage.html">Anfrage stellen</a>
   </div>
