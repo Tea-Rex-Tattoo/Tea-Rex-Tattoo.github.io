@@ -123,8 +123,7 @@
   const zaehl=()=>{
     if(document.visibilityState!=='visible')return;
     document.removeEventListener('visibilitychange',zaehl);
-    const d=new URLSearchParams({p:location.pathname.replace(/index\.html$/,''),t:document.title,r:document.referrer,rnd:Math.random().toString(36).slice(2,7)});
-    new Image().src='https://tea-rex-tattoo.goatcounter.com/count?'+d;
+    navigator.sendBeacon('https://tea-rex-zaehler.netlify.app/z',(location.pathname.split('/').pop()||'index').replace('.html',''));
   };
   document.addEventListener('visibilitychange',zaehl);zaehl();
 })();
