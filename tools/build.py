@@ -5,9 +5,40 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 NAME = "Tea-Rex Tattoo"
 BASE = "https://tea-rex-tattoo.github.io/"  # endgültige Adresse, für die Linkvorschau nötig
+# Besucherzähler: Kontoname bei goatcounter.com (Zahlen: https://<Name>.goatcounter.com). None schaltet ihn ab.
+ZAEHLER = "tea-rex-tattoo"
 # Gutscheine: Start-Bonus. BONUS_BIS = None schaltet den Bonus ab.
 BONUS_BIS = ("2027-01-31", "31. Januar 2027", 10, "€")  # (Datum, Text, Höhe, "%" oder "€")
 NAV = [("index.html","Start"),("flash.html","Flash"),("gestochen.html","Gestochen"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("gutschein.html","Gutschein"),("faq.html","FAQ"),("kontakt.html","Kontakt")]
+def zaehler():
+    """Zählt Seitenaufrufe ohne Cookies. Übertragen werden nur Seite, Titel und Herkunft.
+    Eigene Besuche nicht mitzählen: einmal BASE + "#ohne-mich" öffnen (nochmal öffnen = wieder zählen)."""
+    if not ZAEHLER:
+        return ""
+    host = BASE.split("/")[2]
+    return f'''<script>
+(function(){{
+  let aus=false;
+  try{{
+    aus=localStorage.getItem('ohne-mich')==='1';
+    if(location.hash==='#ohne-mich'){{
+      aus=!aus;
+      if(aus)localStorage.setItem('ohne-mich','1');else localStorage.removeItem('ohne-mich');
+      alert(aus?'Alles klar, deine eigenen Besuche werden auf diesem Gerät nicht mehr mitgezählt.':'Deine Besuche auf diesem Gerät zählen jetzt wieder mit.');
+    }}
+  }}catch(e){{}}
+  if(aus||navigator.webdriver||location.hostname!=='{host}')return;
+  const zaehl=()=>{{
+    if(document.visibilityState!=='visible')return;
+    document.removeEventListener('visibilitychange',zaehl);
+    const d=new URLSearchParams({{p:location.pathname.replace(/index\\.html$/,''),t:document.title,r:document.referrer,rnd:Math.random().toString(36).slice(2,7)}});
+    new Image().src='https://{ZAEHLER}.goatcounter.com/count?'+d;
+  }};
+  document.addEventListener('visibilitychange',zaehl);zaehl();
+}})();
+</script>
+'''
+
 def page(fn, title, body):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in NAV)
     html = f'''<!DOCTYPE html>
@@ -69,7 +100,7 @@ def page(fn, title, body):
   <p class="foot-doodle"><svg class="fd" aria-hidden="true"><use href="#d-cup"/></svg> <span>{NAME} · <span class="fs">Erst ein Tässchen. Dann ein bisschen Autsch.</span></span></p>
   <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
-</body>
+{zaehler()}</body>
 </html>
 '''
     import re as _re
@@ -460,12 +491,16 @@ page("datenschutz.html","Datenschutz",'''<h1>Datenschutz&shy;erklärung</h1>
 <p>Franziska Hartleb, Tea-Rex Tattoo<br>Feldstr. 17, 99831 Amt Creuzburg<br>E-Mail: kleinfranziska90@gmail.com, Telefon: 0174 6836993</p>
 <h2>Kurz gesagt</h2>
 <ul class="list">
-  <li>Keine Cookies, kein Tracking, keine Analyse-Tools, keine Social-Media-Plugins.</li>
+  <li>Keine Cookies, keine Werbung, keine Social-Media-Plugins. Ich zähle nur, wie oft die Seiten aufgerufen werden, nicht wer du bist.</li>
   <li>Die Schrift liegt auf dieser Website selbst, es wird keine Verbindung zu Google Fonts aufgebaut.</li>
   <li>Daten aus deiner Anfrage nutze ich nur, um dir zu antworten und deinen Termin zu planen.</li>
 </ul>
 <h2>Hosting</h2>
 <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie Browser-Informationen, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren, funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Eine Übermittlung in die USA ist möglich. GitHub stützt sich dafür auf das EU-US Data Privacy Framework bzw. EU-Standardvertragsklauseln. Mehr dazu: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+<h2>Besucherzähler</h2>
+<p>Damit ich sehe, ob hier überhaupt jemand vorbeischaut, zähle ich die Seitenaufrufe mit GoatCounter (Martin Tournoij, Irland; Server in Deutschland und Finnland). Der Zähler setzt keine Cookies und speichert bei dir nichts auf dem Gerät.</p>
+<p>Übermittelt werden die aufgerufene Seite, die Seite, von der du kommst, und technisch bedingt deine IP-Adresse und Browser-Informationen. GoatCounter leitet daraus Land, Sprache, Browser und Betriebssystem ab und erkennt bis zu 8 Stunden lang wiederholte Aufrufe. Die IP-Adresse wird dabei nur kurz im Arbeitsspeicher verarbeitet und nicht gespeichert. Ich sehe nur zusammengezählte Zahlen.</p>
+<p>Rechtsgrundlage ist mein berechtigtes Interesse zu wissen, ob die Website genutzt wird (Art. 6 Abs. 1 lit. f DSGVO). Du kannst dem jederzeit widersprechen: Öffne einmal <a href="index.html#ohne-mich">diesen Link</a>, dann wirst du auf diesem Gerät nicht mehr mitgezählt. Dafür merkt sich dein Browser nur diese Einstellung. Mehr dazu: <a href="https://www.goatcounter.com/help/privacy">Datenschutz bei GoatCounter</a>.</p>
 <h2>Anfrageformular</h2>
 <p>Das Anfrageformular wird über Tally bereitgestellt (Tally BV, Belgien). Die Daten werden in der EU gespeichert. Erfasst werden: Name, Kontaktweg (Handynummer oder E-Mail), Beschreibung des Motivs, Körperstelle, ungefähre Größe, Wunschzeitraum, die Bestätigung, dass du volljährig bist, sowie Bilder oder Videos, die du freiwillig als Vorlage hochlädst.</p>
 <p>Bitte schick über das Formular keine Gesundheitsdaten. Die bespreche ich persönlich vor dem Termin.</p>

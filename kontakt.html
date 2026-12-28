@@ -75,5 +75,26 @@
   <p class="foot-doodle"><svg class="fd" aria-hidden="true"><use href="#d-cup"/></svg> <span>Tea-Rex Tattoo · <span class="fs">Erst ein Tässchen. Dann ein bisschen Autsch.</span></span></p>
   <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
+<script>
+(function(){
+  let aus=false;
+  try{
+    aus=localStorage.getItem('ohne-mich')==='1';
+    if(location.hash==='#ohne-mich'){
+      aus=!aus;
+      if(aus)localStorage.setItem('ohne-mich','1');else localStorage.removeItem('ohne-mich');
+      alert(aus?'Alles klar, deine eigenen Besuche werden auf diesem Gerät nicht mehr mitgezählt.':'Deine Besuche auf diesem Gerät zählen jetzt wieder mit.');
+    }
+  }catch(e){}
+  if(aus||navigator.webdriver||location.hostname!=='tea-rex-tattoo.github.io')return;
+  const zaehl=()=>{
+    if(document.visibilityState!=='visible')return;
+    document.removeEventListener('visibilitychange',zaehl);
+    const d=new URLSearchParams({p:location.pathname.replace(/index\.html$/,''),t:document.title,r:document.referrer,rnd:Math.random().toString(36).slice(2,7)});
+    new Image().src='https://tea-rex-tattoo.goatcounter.com/count?'+d;
+  };
+  document.addEventListener('visibilitychange',zaehl);zaehl();
+})();
+</script>
 </body>
 </html>
