@@ -316,7 +316,7 @@ page("preise.html","Preise & Ablauf",'''<h1>Preise &amp; Ablauf</h1>
 <p>Verliebt in ein Flash, aber noch keinen Termin im Kopf? Mit den 50 € Anzahlung gehört es dir, auch ohne Datum. Auf der Website bekommt es dann den Stempel „Reserviert“, damit niemand mehr sehnsüchtig davor steht.</p>
 <ul class="list">
   <li>Innerhalb von 3 Monaten machen wir einen Termin aus.</li>
-  <li>Kommt das Leben dazwischen und es wird bis dahin nichts, ist das Motiv wieder frei. Deine 50 € sind aber nicht weg: Sie werden zu Guthaben für ein anderes Tattoo und gelten wie ein <a href="gutschein.html">Gutschein</a>.</li>
+  <li>Steht nach 3 Monaten kein Termin, ist das Motiv wieder frei und deine 50 € Anzahlung verfällt.</li>
 </ul>
 <h2>Termine</h2>
 <p class="note"><strong>Bis Mai 2027:</strong> Mo bis Fr ab 16:30 Uhr, Sa und So von 9 bis 18 Uhr.</p>
@@ -435,7 +435,7 @@ page("faq.html","FAQ",'''<h1>Häufige Fragen</h1>
   <details class="faq"><summary>Wann hast du Termine?</summary><p>Bis Mai 2027 Montag bis Freitag ab 16:30 Uhr, Samstag und Sonntag von 9 bis 18 Uhr. Im <a href="anfrage.html">Kalender</a> siehst du, was noch frei ist, und kannst dir direkt eine Uhrzeit aussuchen.</p></details>
   <details class="faq"><summary>Kann ich meine eigene Idee mitbringen?</summary><p>Unbedingt! Beschreib sie im Anfrageformular und lade gern Bilder als Inspiration hoch. Ich zeichne daraus deinen Entwurf. Entwürfe schicke ich mit Wasserzeichen, ohne Wasserzeichen kosten sie 20 €, die beim Termin angerechnet werden.</p></details>
   <details class="faq"><summary>Bekommt noch jemand mein Flash-Motiv?</summary><p>Nein. Jedes Flash-Motiv wird nur ein einziges Mal gestochen. Wenn es weg ist, ist es weg.</p></details>
-  <details class="faq"><summary>Kann ich mir ein Flash sichern, ohne schon einen Termin zu haben?</summary><p>Ja. Mit den 50 € Anzahlung ist das Motiv deins und bekommt auf der Website den Stempel „Reserviert“. Innerhalb von 3 Monaten machen wir dann einen Termin aus. Klappt das nicht, wird das Motiv wieder frei, aber deine 50 € verfallen nicht: Sie werden zu Guthaben für ein anderes Tattoo und gelten wie ein <a href="gutschein.html">Gutschein</a>. Mehr dazu unter <a href="preise.html">Preise &amp; Ablauf</a>.</p></details>
+  <details class="faq"><summary>Kann ich mir ein Flash sichern, ohne schon einen Termin zu haben?</summary><p>Ja. Mit den 50 € Anzahlung ist das Motiv deins und bekommt auf der Website den Stempel „Reserviert“. Innerhalb von 3 Monaten machen wir dann einen Termin aus. Steht nach 3 Monaten kein Termin, ist das Motiv wieder frei und deine 50 € Anzahlung verfällt. Mehr dazu unter <a href="preise.html">Preise &amp; Ablauf</a>.</p></details>
   <details class="faq"><summary>Darf ich jemanden mitbringen?</summary><p>Klar! Eine Begleitung zum Händchenhalten oder Quatschen ist herzlich willkommen.</p></details>
   <details class="faq"><summary>Wie bereite ich mich vor?</summary><p>Ausgeschlafen kommen, vorher gut essen, genug trinken und am Tag davor keinen Alkohol. Die Stelle sollte keinen Sonnenbrand haben. Gesundheitliches wie Allergien oder Medikamente besprechen wir persönlich vor dem Termin.</p></details>
   <details class="faq"><summary>Wie pflege ich mein Tattoo danach?</summary><p>Du bekommst von mir eine Second Skin drauf, alles Weitere steht Schritt für Schritt auf der Seite <a href="nachsorge.html">Nachsorge</a>. Und wenn beim Heilen was komisch aussieht: schreib mir einfach.</p></details>
