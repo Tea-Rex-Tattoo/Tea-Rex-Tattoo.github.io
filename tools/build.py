@@ -434,7 +434,7 @@ page("nachsorge.html","Nachsorge",'''<h1>Nachsorge</h1>
 
 
 # Galerie gestochener Tattoos: Bild nach gestochen/ legen und hier eintragen (Datei, Text). Nur mit Foto-Freigabe der Kundschaft!
-GESTOCHEN = [("blumen-leo.webp","Blüten mit Leo-Rahmen, Oberschenkel"), ("libellen.webp","Oben Ordnung, unten Chaos. Die Schatten fehlen noch, da müssen sich die zwei erst einigen. 🖤 Teil 2 folgt.")]
+GESTOCHEN = [("blumen-leo.webp","Brave Blüten, wilder Rahmen. 🐆"), ("libellen.webp","Oben Ordnung, unten Chaos. Die Schatten fehlen noch, da müssen sich die zwei erst einigen. 🖤 Teil 2 folgt.")]
 if GESTOCHEN:
     _gal = '<div class="grid">' + "\n".join(f'<figure class="card"><img src="gestochen/{f}" alt="Gestochenes Tattoo: {t}" loading="lazy"><figcaption>{t}</figcaption></figure>' for f,t in GESTOCHEN) + '</div>'
 else:
