@@ -41,8 +41,8 @@
 </svg>
 <header class="top">
   <a class="logo" href="index.html"><img src="logo-dino.webp" alt="" width="160" height="151">Tea-Rex Tattoo</a>
-  <nav class="desk"><a href="index.html">Start</a><a href="flash.html">Flash</a><a href="gestochen.html">Gestochen</a><a href="anfrage.html" aria-current="page">Anfrage</a><a href="preise.html">Preise & Ablauf</a><a href="gutschein.html">Gutschein</a><a href="faq.html">FAQ</a><a href="kontakt.html">Kontakt</a></nav>
-  <details class="menu"><summary>Menü</summary><nav><a href="index.html">Start</a><a href="flash.html">Flash</a><a href="gestochen.html">Gestochen</a><a href="anfrage.html" aria-current="page">Anfrage</a><a href="preise.html">Preise & Ablauf</a><a href="gutschein.html">Gutschein</a><a href="faq.html">FAQ</a><a href="kontakt.html">Kontakt</a></nav></details>
+  <nav class="desk"><a href="index.html">Start</a><a href="flash.html">Flash</a><a href="gestochen.html">Gestochen</a><a href="modelle.html">Modelle</a><a href="anfrage.html" aria-current="page">Anfrage</a><a href="preise.html">Preise & Ablauf</a><a href="gutschein.html">Gutschein</a><a href="faq.html">FAQ</a><a href="kontakt.html">Kontakt</a></nav>
+  <details class="menu"><summary>Menü</summary><nav><a href="index.html">Start</a><a href="flash.html">Flash</a><a href="gestochen.html">Gestochen</a><a href="modelle.html">Modelle</a><a href="anfrage.html" aria-current="page">Anfrage</a><a href="preise.html">Preise & Ablauf</a><a href="gutschein.html">Gutschein</a><a href="faq.html">FAQ</a><a href="kontakt.html">Kontakt</a></nav></details>
 </header>
 <div class="stage">
 <svg class="st s1" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg><svg class="st s2" aria-hidden="true" focusable="false"><use href="#d-star"/></svg><svg class="st s3" aria-hidden="true" focusable="false"><use href="#d-cloud"/></svg><svg class="st s4" aria-hidden="true" focusable="false"><use href="#d-cup"/></svg><svg class="st s5" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="st s6" aria-hidden="true" focusable="false"><use href="#d-flower"/></svg><svg class="st s7" aria-hidden="true" focusable="false"><use href="#d-egg"/></svg><svg class="st s8" aria-hidden="true" focusable="false"><use href="#d-candy"/></svg><svg class="st s9" aria-hidden="true" focusable="false"><use href="#d-sparkle"/></svg><svg class="st s10" aria-hidden="true" focusable="false"><use href="#d-heart"/></svg><svg class="st s11" aria-hidden="true" focusable="false"><use href="#d-paw"/></svg>
@@ -154,6 +154,18 @@
     if(f){const [a,b]=f.dataset.tallySrc.split('&termin=');f.dataset.tallySrc=a+'&motiv='+encodeURIComponent('Flash: '+FL[k])+(b!==undefined?'&termin='+b:'');}
     const n=document.getElementById('flash-hinweis');
     n.textContent='Du fragst das Flash „'+FL[k]+'“ an. Das steht schon im Feld „Motiv“. Schreib gern dazu, '+(['kein-kommentar','trotzdem','restglut','kerzengerade'].includes(k)?'':'ob Black & Grey oder bunt und ')+'wo es hin soll.';
+    n.hidden=false;
+  }
+}
+</script>
+<script>
+{
+  // Modell-Anfrage: ?modell=1 füllt das Feld Motiv vor
+  if(new URLSearchParams(location.search).get('modell')){
+    const f=document.querySelector('iframe[data-tally-src]');
+    if(f){const [a,b]=f.dataset.tallySrc.split('&termin=');f.dataset.tallySrc=a+'&motiv='+encodeURIComponent('Modell-Anfrage: ')+(b!==undefined?'&termin='+b:'');}
+    const n=document.getElementById('flash-hinweis');
+    n.textContent='Du meldest dich als Modell. Das steht schon im Feld „Motiv“, schreib deine Idee einfach dahinter.';
     n.hidden=false;
   }
 }

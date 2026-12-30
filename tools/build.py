@@ -9,7 +9,7 @@ BASE = "https://tea-rex-tattoo.github.io/"  # endgültige Adresse, für die Link
 ZAEHLER = "https://tea-rex-zaehler.netlify.app/z"
 # Gutscheine: Start-Bonus. BONUS_BIS = None schaltet den Bonus ab.
 BONUS_BIS = ("2027-01-31", "31. Januar 2027", 10, "€")  # (Datum, Text, Höhe, "%" oder "€")
-NAV = [("index.html","Start"),("flash.html","Flash"),("gestochen.html","Gestochen"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("gutschein.html","Gutschein"),("faq.html","FAQ"),("kontakt.html","Kontakt")]
+NAV = [("index.html","Start"),("flash.html","Flash"),("gestochen.html","Gestochen"),("modelle.html","Modelle"),("anfrage.html","Anfrage"),("preise.html","Preise & Ablauf"),("gutschein.html","Gutschein"),("faq.html","FAQ"),("kontakt.html","Kontakt")]
 def zaehler():
     """Zählt Seitenaufrufe ohne Cookies. Übertragen wird nur der Name der Seite.
     Eigene Besuche nicht mitzählen: einmal BASE + "#ohne-mich" öffnen (nochmal öffnen = wieder zählen)."""
@@ -314,6 +314,18 @@ page("anfrage.html","Anfrage",('''<h1>Anfrage</h1>
 </script>
 <script>
 {
+  // Modell-Anfrage: ?modell=1 füllt das Feld Motiv vor
+  if(new URLSearchParams(location.search).get('modell')){
+    const f=document.querySelector('iframe[data-tally-src]');
+    if(f){const [a,b]=f.dataset.tallySrc.split('&termin=');f.dataset.tallySrc=a+'&motiv='+encodeURIComponent('Modell-Anfrage: ')+(b!==undefined?'&termin='+b:'');}
+    const n=document.getElementById('flash-hinweis');
+    n.textContent='Du meldest dich als Modell. Das steht schon im Feld „Motiv“, schreib deine Idee einfach dahinter.';
+    n.hidden=false;
+  }
+}
+</script>
+<script>
+{
   // Gutschein-Bestellung: ?gutschein=100 oder ?gutschein=wunsch
   const g=new URLSearchParams(location.search).get('gutschein');
   if(g){
@@ -456,6 +468,32 @@ page("gestochen.html","Gestochen",f'''<h1>Schon unter der Haut</h1>
 {_gal}
 <p>Lust auf dein eigenes? <a href="flash.html">Flash-Motive ansehen</a> oder <a href="anfrage.html">Anfrage stellen</a>.</p>''')
 
+page("modelle.html","Modelle gesucht",'''<h1>Modelle gesucht</h1>
+<p>Haut mit Lust auf ein Foto? Ich suche Leute, die sich von mir tätowieren lassen und ihr neues Tattoo danach auch vor die Kamera halten.</p>
+<p class="note" id="aktion"><strong>Nur für kurze Zeit: bis 28. Februar 2027.</strong></p>
+<h2>So läuft's</h2>
+<ol class="steps">
+  <li>Du meldest dich über den Knopf unten und schreibst, was du dir vorstellst und wo es hin soll.</li>
+  <li>Wir besprechen Motiv und Termin.</li>
+  <li>Erst ein Tässchen. Dann ein bisschen Autsch.</li>
+  <li>Ich fotografiere dein Tattoo, frisch oder abgeheilt.</li>
+</ol>
+<h2>Das bekommst du dafür</h2>
+<p class="note"><strong>Du zahlst nur das Material, ab 30 €.</strong> Ganz umsonst ist es nicht, aber die Arbeit bekommst du geschenkt. Gerechnet wird nach Größe und Co., deinen Betrag sage ich dir vor dem Termin.</p>
+<p>Eine Anzahlung brauchst du als Modell nicht.</p>
+<h2>Das solltest du wissen</h2>
+<ul class="list">
+  <li>Du bist mindestens 18.</li>
+  <li>Die Fotos sind fester Teil des Deals. Das unterschreibst du vor dem Stechen. Ohne Unterschrift kein Modellpreis.</li>
+  <li>Fotografiert wird das Tattoo, ohne Gesicht und ohne Namen.</li>
+  <li>Zeigen darf ich die Fotos auf dieser Website und in meiner Mappe.</li>
+</ul>
+<p><a class="btn" href="anfrage.html?modell=1">Ich mach's, ich bin Modell</a></p>
+<script>
+// Modell-Aktion läuft Ende Februar 2027 aus
+if(new Date()>=new Date(2027,2,1)){document.getElementById('aktion').textContent='Die Modell-Aktion ist gerade vorbei.';document.querySelector('a[href="anfrage.html?modell=1"]').parentElement.hidden=true;}
+</script>''')
+
 page("faq.html","FAQ",'''<h1>Häufige Fragen</h1>
 <p>Die Fragen, die mir am meisten gestellt werden. Deine ist nicht dabei? <a href="kontakt.html">Frag einfach.</a></p>
 <p class="note">Frisch gestochen? Alles zur Pflege steht Schritt für Schritt auf der Seite <a href="nachsorge.html"><strong>Nachsorge</strong></a>.</p>
@@ -512,6 +550,8 @@ page("datenschutz.html","Datenschutz",'''<h1>Datenschutz&shy;erklärung</h1>
 <h2>Gutschein-Bestellung</h2>
 <p>Gutscheine bestellst du über dasselbe Anfrageformular (siehe oben). Dabei erfasse ich: deinen Namen, deinen Kontaktweg (Handynummer oder E-Mail), den Betrag, die gewünschte Zahlungsart und wie der Gutschein zu dir kommen soll, sowie freiwillig den Namen der beschenkten Person und einen kurzen Gruß für den Gutschein.</p>
 <p>Ich nutze die Angaben, um dir die Zahlungsdetails zu schicken, den Gutschein auszustellen und ihn später beim Einlösen zuzuordnen. Rechtsgrundlage ist der Kaufvertrag (Art. 6 Abs. 1 lit. b DSGVO). Bankdaten schicke ich dir erst nach der Bestellung direkt, sie stehen nicht auf der Website. Ausgestellte Gutscheine (Nummer, Betrag, Käufer, Restwert) bewahre ich auf, bis sie eingelöst oder abgelaufen sind, und Zahlungsbelege so lange, wie es das Steuerrecht verlangt.</p>
+<h2>Fotos von Tattoos</h2>
+<p>Fotos von Tattoos zeige ich nur mit deinem schriftlichen Einverständnis, ohne Gesicht und ohne Namen (Art. 6 Abs. 1 lit. a DSGVO). Du kannst es jederzeit für die Zukunft widerrufen, dann nehme ich die Fotos runter. Bei Modellen sind die Fotos Teil der schriftlichen Vereinbarung zum Modellpreis (Art. 6 Abs. 1 lit. b DSGVO).</p>
 <h2>Speicherdauer</h2>
 <p>Kommt kein Termin zustande, lösche ich deine Anfrage samt Vorlagen spätestens nach 6 Monaten. Kommt ein Termin zustande, bewahre ich die Angaben so lange auf, wie es für den Termin, die Nachsorge und gesetzliche Aufbewahrungspflichten (z. B. für Rechnungen) nötig ist.</p>
 <h2>Terminkalender</h2>
