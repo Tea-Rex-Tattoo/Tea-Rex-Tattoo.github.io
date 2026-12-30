@@ -187,6 +187,7 @@ flash_einzel = f'''<section class="fgroup" data-g="einzel"><h2>Einzelgänger</h2
 </div></section>'''
 page("flash.html","Flash-Motive",f'''<h1>Flash-Motive</h1>
 <p>Fertige Entwürfe. Jedes Motiv wird nur einmal gestochen. Wenn dir eins gefällt, tipp auf „Dieses Motiv anfragen“. Das Motiv steht dann schon im Formular.</p>
+<p><strong>Andere Größe? Sag Bescheid.</strong> Fast alle Motive gehen auch größer oder kleiner, den Preis klären wir dann.</p>
 <div class="chips" role="group" aria-label="Flash nach Art filtern">{flash_chips}</div>
 {flash_groups}
 {flash_einzel}
