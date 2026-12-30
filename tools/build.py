@@ -470,6 +470,7 @@ page("gestochen.html","Gestochen",f'''<h1>Schon unter der Haut</h1>
 
 page("modelle.html","Modelle gesucht",'''<h1>Modelle gesucht</h1>
 <p>Haut mit Lust auf ein Foto? Ich suche Leute, die sich von mir tätowieren lassen und ihr neues Tattoo danach auch vor die Kamera halten.</p>
+<p class="note" id="aktion"><strong>Nur für kurze Zeit: bis 31. März 2027.</strong></p>
 <h2>So läuft's</h2>
 <ol class="steps">
   <li>Du meldest dich über den Knopf unten und schreibst, was du dir vorstellst und wo es hin soll.</li>
@@ -479,7 +480,7 @@ page("modelle.html","Modelle gesucht",'''<h1>Modelle gesucht</h1>
 </ol>
 <h2>Das bekommst du dafür</h2>
 <p class="note"><strong>Du zahlst nur das Material, ab 30 €.</strong> Ganz umsonst ist es nicht, aber die Arbeit bekommst du geschenkt. Gerechnet wird nach Größe und Co., deinen Betrag sage ich dir vor dem Termin.</p>
-<p>Dazu die übliche Anzahlung von 50 €. Sie wird angerechnet, und für Absagen gilt dasselbe wie <a href="preise.html">immer</a>.</p>
+<p>Eine Anzahlung brauchst du als Modell nicht.</p>
 <h2>Das solltest du wissen</h2>
 <ul class="list">
   <li>Du bist mindestens 18.</li>
@@ -487,7 +488,11 @@ page("modelle.html","Modelle gesucht",'''<h1>Modelle gesucht</h1>
   <li>Fotografiert wird das Tattoo, ohne Gesicht und ohne Namen.</li>
   <li>Zeigen darf ich die Fotos auf dieser Website und in meiner Mappe.</li>
 </ul>
-<p><a class="btn" href="anfrage.html?modell=1">Ich mach's, ich bin Modell</a></p>''')
+<p><a class="btn" href="anfrage.html?modell=1">Ich mach's, ich bin Modell</a></p>
+<script>
+// Modell-Aktion läuft Ende März 2027 aus
+if(new Date()>=new Date(2027,3,1)){document.getElementById('aktion').textContent='Die Modell-Aktion ist gerade vorbei.';document.querySelector('a[href="anfrage.html?modell=1"]').parentElement.hidden=true;}
+</script>''')
 
 page("faq.html","FAQ",'''<h1>Häufige Fragen</h1>
 <p>Die Fragen, die mir am meisten gestellt werden. Deine ist nicht dabei? <a href="kontakt.html">Frag einfach.</a></p>
