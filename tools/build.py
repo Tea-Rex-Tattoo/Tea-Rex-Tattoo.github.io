@@ -478,7 +478,8 @@ page("modelle.html","Modelle gesucht",'''<h1>Modelle gesucht</h1>
   <li>Ich fotografiere dein Tattoo, frisch oder abgeheilt.</li>
 </ol>
 <h2>Das bekommst du dafür</h2>
-<p class="note"><strong>Du zahlst nur das Material.</strong> Ganz umsonst ist es nicht, aber die Arbeit bekommst du geschenkt. Was das Material für dein Motiv kostet, sage ich dir vor dem Termin.</p>
+<p class="note"><strong>Du zahlst nur das Material, ab 50 €.</strong> Ganz umsonst ist es nicht, aber die Arbeit bekommst du geschenkt. Gerechnet wird nach Größe und Co., deinen Betrag sage ich dir vor dem Termin.</p>
+<p>Dazu die übliche Anzahlung von 50 €. Sie wird angerechnet, und für Absagen gilt dasselbe wie <a href="preise.html">immer</a>.</p>
 <h2>Das solltest du wissen</h2>
 <ul class="list">
   <li>Du bist mindestens 18.</li>
