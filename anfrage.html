@@ -148,12 +148,12 @@
 <script>
 {
   // Flash-Anfrage: ?flash=depresso füllt das Feld Motiv vor (verstecktes Tally-Feld motiv)
-  const FL={"teekaetzchen": "Teekätzchen", "kuschelkaktus": "Kuschelkaktus", "teegeist": "Teegeist", "schlafmuetze": "Schlafmütze", "miesepeter": "Miesepeter", "depresso": "Depresso", "pechvogel": "Pechvogel", "frosch-im-glas": "Frosch im Glas", "vollgas": "Vollgas", "augenblick": "Augenblick", "panic-at-the-disco": "Panic at the Disco", "ritterkaetzchen": "Ritterkätzchen", "montagmorgen": "Montagmorgen", "stichling": "Stichling", "durchhalten": "Durchhalten", "daemonenstunde": "Dämonenstunde", "rueckgrat": "Rückgrat", "fleckenentferner": "Fleckenentferner", "herzstueck": "Herzstück", "der-ausreisser": "Der Ausreißer"},k=new URLSearchParams(location.search).get('flash');
+  const FL={"teekaetzchen": "Teekätzchen", "kuschelkaktus": "Kuschelkaktus", "teegeist": "Teegeist", "schlafmuetze": "Schlafmütze", "miesepeter": "Miesepeter", "depresso": "Depresso", "pechvogel": "Pechvogel", "frosch-im-glas": "Frosch im Glas", "vollgas": "Vollgas", "augenblick": "Augenblick", "panic-at-the-disco": "Panic at the Disco", "ritterkaetzchen": "Ritterkätzchen", "montagmorgen": "Montagmorgen", "kein-kommentar": "Kein Kommentar", "trotzdem": "Trotzdem", "restglut": "Restglut", "kerzengerade": "Kerzengerade", "stichling": "Stichling", "durchhalten": "Durchhalten", "daemonenstunde": "Dämonenstunde", "rueckgrat": "Rückgrat", "fleckenentferner": "Fleckenentferner", "herzstueck": "Herzstück", "der-ausreisser": "Der Ausreißer"},k=new URLSearchParams(location.search).get('flash');
   if(k&&FL[k]){
     const f=document.querySelector('iframe[data-tally-src]');
     if(f){const [a,b]=f.dataset.tallySrc.split('&termin=');f.dataset.tallySrc=a+'&motiv='+encodeURIComponent('Flash: '+FL[k])+(b!==undefined?'&termin='+b:'');}
     const n=document.getElementById('flash-hinweis');
-    n.textContent='Du fragst das Flash „'+FL[k]+'“ an. Das steht schon im Feld „Motiv“. Schreib gern dazu, ob Black & Grey oder bunt und wo es hin soll.';
+    n.textContent='Du fragst das Flash „'+FL[k]+'“ an. Das steht schon im Feld „Motiv“. Schreib gern dazu, '+(['kein-kommentar','trotzdem','restglut','kerzengerade'].includes(k)?'':'ob Black & Grey oder bunt und ')+'wo es hin soll.';
     n.hidden=false;
   }
 }

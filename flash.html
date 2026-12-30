@@ -49,7 +49,15 @@
 <main>
 <h1>Flash-Motive</h1>
 <p>Fertige Entwürfe. Jedes Motiv wird nur einmal gestochen. Wenn dir eins gefällt, tipp auf „Dieses Motiv anfragen“. Das Motiv steht dann schon im Formular.</p>
-<div class="chips" role="group" aria-label="Flash nach Art filtern"><button type="button" class="chip" data-g="alle" aria-pressed="true">Alle</button><button type="button" class="chip" data-g="suess" aria-pressed="false">🍬 Zuckersüß</button><button type="button" class="chip" data-g="macke" aria-pressed="false">🌀 Mit Macke</button><button type="button" class="chip" data-g="wild" aria-pressed="false">🐾 Ganz schön wild</button><button type="button" class="chip" data-g="dunkel" aria-pressed="false">🖤 Dunkle Seite</button></div>
+<div class="chips" role="group" aria-label="Flash nach Art filtern"><button type="button" class="chip" data-g="alle" aria-pressed="true">Alle</button><button type="button" class="chip" data-g="nochda" aria-pressed="false">🩹 Noch da</button><button type="button" class="chip" data-g="suess" aria-pressed="false">🍬 Zuckersüß</button><button type="button" class="chip" data-g="macke" aria-pressed="false">🌀 Mit Macke</button><button type="button" class="chip" data-g="wild" aria-pressed="false">🐾 Ganz schön wild</button><button type="button" class="chip" data-g="dunkel" aria-pressed="false">🖤 Dunkle Seite</button></div>
+<section class="fgroup" data-g="nochda"><h2>🩹 Noch da</h2>
+<p class="fsub">Leicht angekokelt. Sonst alles gut.</p>
+<div class="grid">
+  <figure class="card"><img src="flash/kein-kommentar.webp" alt="Flash-Motiv Kein Kommentar" loading="lazy" width="600" height="600"><figcaption><strong>Kein Kommentar</strong><br><small>zwei Finger sagen alles</small><br>ca. 15 × 15 cm<br>Black &amp; Grey<br><span class="nochda">280 € bis 28.02.2027, danach 320 €</span><br><a class="btn mini" href="anfrage.html?flash=kein-kommentar#anfrage">Dieses Motiv anfragen</a></figcaption></figure>
+  <figure class="card"><img src="flash/trotzdem.webp" alt="Flash-Motiv Trotzdem" loading="lazy" width="600" height="600"><figcaption><strong>Trotzdem</strong><br><small>wächst einfach weiter</small><br>ca. 15 × 15 cm<br>Black &amp; Grey<br><span class="nochda">280 € bis 28.02.2027, danach 320 €</span><br><a class="btn mini" href="anfrage.html?flash=trotzdem#anfrage">Dieses Motiv anfragen</a></figcaption></figure>
+  <figure class="card"><img src="flash/restglut.webp" alt="Flash-Motiv Restglut" loading="lazy" width="600" height="600"><figcaption><strong>Restglut</strong><br><small>abgebrannt ist was anderes</small><br>ca. 15 × 15 cm<br>Black &amp; Grey mit Orange<br><span class="nochda">280 € bis 28.02.2027, danach 320 €</span><br><a class="btn mini" href="anfrage.html?flash=restglut#anfrage">Dieses Motiv anfragen</a></figcaption></figure>
+  <figure class="card"><img src="flash/kerzengerade.webp" alt="Flash-Motiv Kerzengerade" loading="lazy" width="600" height="600"><figcaption><strong>Kerzengerade</strong><br><small>na ja, fast</small><br>ca. 15 × 15 cm<br>Black &amp; Grey mit Orange<br><span class="nochda">280 € bis 28.02.2027, danach 320 €</span><br><a class="btn mini" href="anfrage.html?flash=kerzengerade#anfrage">Dieses Motiv anfragen</a></figcaption></figure>
+</div></section>
 <section class="fgroup" data-g="suess"><h2>🍬 Zuckersüß</h2>
 <p class="fsub">Karies-Gefahr. Aber nur für die Seele.</p>
 <div class="grid">
@@ -90,6 +98,8 @@
   <figure class="card reserviert"><span class="stempel" aria-hidden="true"><img class="pfote" src="pfote.webp" alt="" width="320" height="320"><b>Reserviert</b></span><img src="flash/der-ausreisser.webp" alt="Flash-Motiv Der Ausreißer (reserviert)" loading="lazy" width="600" height="600"><figcaption><strong>Der Ausreißer</strong><br><small>hat sich irgendwie ins Studio verlaufen</small><br>ca. 15 × 25 cm<br>nur Black &amp; Grey · 480 €<br><em>Schon reserviert. Wer zu spät kommt …</em></figcaption></figure>
 </div></section>
 <script>
+// „Noch da“-Preis läuft Ende Februar 2027 aus
+if(new Date()>=new Date(2027,2,1))document.querySelectorAll('.nochda').forEach(e=>e.textContent='320 €');
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
   const g=b.dataset.g;
   document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
