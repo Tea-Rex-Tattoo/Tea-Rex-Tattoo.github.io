@@ -482,10 +482,9 @@ page("modelle.html","Modelle gesucht",'''<h1>Modelle gesucht</h1>
 <h2>Das solltest du wissen</h2>
 <ul class="list">
   <li>Du bist mindestens 18.</li>
-  <li>Die Fotos gehören hier zum Deal. Ohne dein schriftliches Einverständnis zeige ich aber nichts.</li>
+  <li>Die Fotos sind fester Teil des Deals. Das unterschreibst du vor dem Stechen. Ohne Unterschrift kein Modellpreis.</li>
   <li>Fotografiert wird das Tattoo, ohne Gesicht und ohne Namen.</li>
   <li>Zeigen darf ich die Fotos auf dieser Website und in meiner Mappe.</li>
-  <li>Dein Einverständnis kannst du jederzeit widerrufen, dann nehme ich die Fotos runter.</li>
 </ul>
 <p><a class="btn" href="anfrage.html?modell=1">Ich mach's, ich bin Modell</a></p>''')
 
@@ -546,7 +545,7 @@ page("datenschutz.html","Datenschutz",'''<h1>Datenschutz&shy;erklärung</h1>
 <p>Gutscheine bestellst du über dasselbe Anfrageformular (siehe oben). Dabei erfasse ich: deinen Namen, deinen Kontaktweg (Handynummer oder E-Mail), den Betrag, die gewünschte Zahlungsart und wie der Gutschein zu dir kommen soll, sowie freiwillig den Namen der beschenkten Person und einen kurzen Gruß für den Gutschein.</p>
 <p>Ich nutze die Angaben, um dir die Zahlungsdetails zu schicken, den Gutschein auszustellen und ihn später beim Einlösen zuzuordnen. Rechtsgrundlage ist der Kaufvertrag (Art. 6 Abs. 1 lit. b DSGVO). Bankdaten schicke ich dir erst nach der Bestellung direkt, sie stehen nicht auf der Website. Ausgestellte Gutscheine (Nummer, Betrag, Käufer, Restwert) bewahre ich auf, bis sie eingelöst oder abgelaufen sind, und Zahlungsbelege so lange, wie es das Steuerrecht verlangt.</p>
 <h2>Fotos von Tattoos</h2>
-<p>Fotos von Tattoos zeige ich nur mit deinem schriftlichen Einverständnis, ohne Gesicht und ohne Namen (Art. 6 Abs. 1 lit. a DSGVO). Du kannst es jederzeit für die Zukunft widerrufen, dann nehme ich die Fotos runter.</p>
+<p>Fotos von Tattoos zeige ich nur mit deinem schriftlichen Einverständnis, ohne Gesicht und ohne Namen (Art. 6 Abs. 1 lit. a DSGVO). Du kannst es jederzeit für die Zukunft widerrufen, dann nehme ich die Fotos runter. Bei Modellen sind die Fotos Teil der schriftlichen Vereinbarung zum Modellpreis (Art. 6 Abs. 1 lit. b DSGVO).</p>
 <h2>Speicherdauer</h2>
 <p>Kommt kein Termin zustande, lösche ich deine Anfrage samt Vorlagen spätestens nach 6 Monaten. Kommt ein Termin zustande, bewahre ich die Angaben so lange auf, wie es für den Termin, die Nachsorge und gesetzliche Aufbewahrungspflichten (z. B. für Rechnungen) nötig ist.</p>
 <h2>Terminkalender</h2>
