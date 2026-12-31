@@ -9,6 +9,7 @@ export const SEITEN: Record<string, string> = {
   index: "Start",
   flash: "Flash",
   gestochen: "Gestochen",
+  modelle: "Modelle",
   anfrage: "Anfrage",
   preise: "Preise & Ablauf",
   gutschein: "Gutschein",
