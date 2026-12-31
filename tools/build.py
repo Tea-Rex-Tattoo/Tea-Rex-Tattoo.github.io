@@ -486,7 +486,7 @@ page("modelle.html","Modelle gesucht",'''<h1>Modelle gesucht</h1>
   <li>Du bist mindestens 18.</li>
   <li>Die Fotos sind fester Teil des Deals. Das unterschreibst du vor dem Stechen. Ohne Unterschrift kein Modellpreis.</li>
   <li>Fotografiert wird das Tattoo, ohne Gesicht und ohne Namen.</li>
-  <li>Zeigen darf ich die Fotos auf dieser Website und in meiner Mappe.</li>
+  <li>Zeigen darf ich die Fotos auf dieser Website, in meiner Mappe und im WhatsApp-Status.</li>
 </ul>
 <p><a class="btn" href="anfrage.html?modell=1">Ich mach's, ich bin Modell</a></p>
 <script>
